@@ -436,6 +436,160 @@
       }
     }
   </style>
+  <style id="hero-motion-styles">
+    #top.hero--flow {
+      color-scheme: dark;
+      display: block;
+      width: 100%;
+      min-height: 0;
+      padding: 0;
+      margin: 0;
+      border-bottom: 0;
+      background: #08121e;
+      color: #ebf3ff;
+    }
+    #top.hero--flow .flow-banner {
+      display: grid;
+      width: min(var(--content-max), calc(100% - 80px));
+      margin-inline: auto;
+      grid-template-columns: minmax(0, .90fr) minmax(0, 1.1fr);
+      align-items: center;
+      padding-block: clamp(32px, 5.5vw, 72px);
+      background: radial-gradient(ellipse at 76% 47%, #182d48a6 0%, #08121e00 65%);
+    }
+    #top.hero--flow .flow-copy { position: relative; z-index: 1; padding-block: 12px; }
+    #top.hero--flow .flow-kicker {
+      margin: 0 0 18px;
+      color: #a5c8ee;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 620;
+    }
+    #top.hero--flow h1 {
+      margin: 0;
+      max-width: 16ch;
+      color: #ebf3ff;
+      font-size: clamp(36px, 5vw, 66px);
+      line-height: 1.05;
+      letter-spacing: -.05em;
+      font-weight: 620;
+    }
+    html[lang="zh-CN"] #top.hero--flow .flow-kicker { letter-spacing: .06em; }
+    html[lang="zh-CN"] #top.hero--flow h1 { max-width: 11em; letter-spacing: -.015em; line-height: 1.18; }
+    #top.hero--flow .flow-intro {
+      margin: 25px 0 0;
+      max-width: 34ch;
+      color: #b2c5db;
+      font-size: clamp(15px, 1.55vw, 17px);
+      line-height: 1.6;
+    }
+    html[lang="zh-CN"] #top.hero--flow .flow-intro { max-width: 25em; }
+  #top.hero--flow .flow-figure { position: relative; min-width: 0; margin: 0; }
+  #top.hero--flow .flow-stage { position: relative; aspect-ratio: 1.11; width: 100%; isolation: isolate; overflow: hidden; }
+  #top.hero--flow .flow-stage canvas, #top.hero--flow .flow-fallback { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #top.hero--flow .flow-stage canvas { pointer-events: none; }
+  #top.hero--flow .flow-stage[data-rendered] .flow-fallback { display: none; }
+  #top.hero--flow .flow-fallback-gel {
+    position: absolute;
+    inset: 37% 36% 25% 34%;
+    transform: rotate(4deg);
+    border-radius: 56% 44% 47% 53% / 39% 38% 68% 63%;
+    background:
+      radial-gradient(ellipse at 52% 56%, #091c3900 30%, #3b8fb852 57%, #9ceaff8c 69%, #4e79a82b 75%),
+      radial-gradient(at 25% 72%, #4c9bd892, transparent 45%),
+      radial-gradient(at 73% 18%, #c0f5ff8f, #508aaf21 29%, transparent 57%),
+      radial-gradient(ellipse at 50% 50%, #193858, #4f84a2 80%, transparent 91%);
+    box-shadow: inset 0 0 22px #8bd8fb79, 0 0 45px #4c97e52e;
+    opacity: .49;
+  }
+  #top.hero--flow .flow-fallback-needle {
+    position: absolute;
+    left: 48.65%;
+    top: 15%;
+    width: 2.7%;
+    height: 62%;
+    clip-path: polygon(0 0, 100% 0, 100% 79%, 51% 100%, 0 79%);
+    background: linear-gradient(90deg, #6f5419, #c9a13d 27%, #f0cd65 51%, #fff1b9 66%, #aa832b);
+  }
+  #top.hero--flow .flow-fallback-coating {
+    position: absolute;
+    left: 47.8%;
+    top: 42%;
+    width: 4.4%;
+    height: 35%;
+    clip-path: polygon(0 0, 100% 0, 94% 70%, 51% 100%, 6% 70%);
+    background: linear-gradient(90deg, #77c8f9c7, #9fe3ff12 36%, #a4e0ff18 64%, #d3f4ffba);
+  }
+  #top.hero--flow figcaption { display: flex; justify-content: flex-end; }
+  #top.hero--flow button {
+    min-height: 44px;
+    padding: 3px 10px;
+    color: #c0d4ed;
+    background: transparent;
+    border: 0;
+    font: inherit;
+    font-size: 12px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+    #top.hero--flow .flow-figure {
+      width: min(100%, 660px);
+      justify-self: end;
+    }
+    #top.hero--flow button:focus-visible {
+      outline-color: #a5c8ee !important;
+      outline-offset: 2px !important;
+    }
+    #top.hero--flow button[hidden] { display: none; }
+
+    .header[data-hero-theme] {
+      color-scheme: dark;
+      color: #ebf3ff;
+      background: #08121e;
+      border-bottom-color: #a7c5e227;
+      box-shadow: 50vw 0 0 #08121e, -50vw 0 0 #08121e;
+    }
+    .header[data-hero-theme] .brand { color: #ebf3ff; }
+    .header[data-hero-theme] .brand-logo { display: none; }
+    .header[data-hero-theme] nav { color: #b5c7dc; }
+    .header[data-hero-theme] nav a:hover,
+    .header[data-hero-theme] nav a.is-current { color: #ffffff; }
+    .header[data-hero-theme] nav a::after { background: #a5c8ee; }
+    .header[data-hero-theme] .lang,
+    .header[data-hero-theme] .menu-toggle {
+      color: #b7cce4;
+      border-color: #a7c5e24d;
+      background: #0d1d2d;
+    }
+    .header[data-hero-theme] .menu-toggle span { background: #d8eaff; }
+    .header[data-hero-theme] #zhLabel,
+    .header[data-hero-theme] #enLabel { color: #a0b4cb !important; }
+    html[lang="zh-CN"] .header[data-hero-theme] #zhLabel,
+    html[lang="en"] .header[data-hero-theme] #enLabel { color: #f4f8ff !important; }
+    .header[data-hero-theme] :is(a, button):focus-visible { outline-color: #a5c8ee !important; }
+
+    @media (max-width: 900px) {
+      .header[data-hero-theme] nav {
+        border-color: #a7c5e24d;
+        background: #0d1d2d;
+        box-shadow: none;
+      }
+      .header[data-hero-theme] nav a { border-color: #a7c5e230; }
+      #top.hero--flow .flow-banner { width: calc(100% - 48px); }
+    }
+    @media (max-width: 660px) {
+      #top.hero--flow .flow-banner {
+        width: calc(100% - 30px);
+        grid-template-columns: minmax(0, 1fr);
+        padding-block: 24px 12px;
+      }
+      #top.hero--flow .flow-kicker { margin-bottom: 12px; }
+      #top.hero--flow h1 { font-size: clamp(32px, 8.2vw, 46px); }
+      #top.hero--flow .flow-intro { margin-top: 14px; }
+      #top.hero--flow .flow-figure { width: min(100%, 440px); margin: 4px auto 0; }
+    }
+  </style>
 </head>
 <body>
   <header class="header">
@@ -453,20 +607,25 @@
   </header>
 
   <main>
-    <section class="hero" id="top">
-      <div>
-        <p class="kicker" data-zh="生物材料与电化学生物传感研究者" data-en="Biomaterials & Electrochemical Biosensor Researcher">生物材料与电化学生物传感研究者</p>
-        <h1>
-          <span data-zh="研究分子如何" data-en="I study molecular">研究分子如何</span>
-          <span data-zh="跨越材料界面，" data-en="transport across">跨越材料界面，</span>
-          <span class="soft" data-zh="让生物传感" data-en="interfaces—so">让生物传感</span>
-          <span class="soft" data-zh="更可靠。" data-en="biosensing works">更可靠。</span>
-          <span class="soft" data-zh="" data-en="better."></span>
-        </h1>
-        <p class="intro" data-zh="我的研究聚焦电化学生物传感器、功能水凝胶涂层与生物界面，并探索纳米尺度分子传输和可持续功能材料。目前，我正在麻省理工学院与博德研究所开展植入式生物传感器硕士论文研究。" data-en="My research spans electrochemical biosensors, functional hydrogel coatings, and bio-interfaces, with broader interests in nanoscale molecular transport and sustainable functional materials. I am currently conducting my master’s thesis research on implantable biosensors at MIT and the Broad Institute.">我的研究聚焦电化学生物传感器、功能水凝胶涂层与生物界面，并探索纳米尺度分子传输和可持续功能材料。目前，我正在麻省理工学院与博德研究所开展植入式生物传感器硕士论文研究。</p>
-      </div>
-      <div class="portrait">
-        <img src="biosensor-interface.png" alt="Molecular transport across a hydrogel interface for biosensing" width="1003" height="1568">
+    <section class="hero hero--flow" id="top" aria-labelledby="homeTitle">
+      <div class="flow-banner">
+        <div class="flow-copy">
+          <p class="flow-kicker" data-zh="生物材料与生物传感" data-en="Biomaterials &amp; Biosensing">Biomaterials &amp; Biosensing</p>
+          <h1 id="homeTitle" data-zh="面向长期生物传感的材料界面" data-en="Material interfaces for long-term biosensing.">Material interfaces for long-term biosensing.</h1>
+          <p class="flow-intro" data-zh="我研究水凝胶涂层如何提高植入式电化学生物传感器的稳定性。" data-en="I study how hydrogel coatings can improve the stability of implantable electrochemical biosensors.">I study how hydrogel coatings can improve the stability of implantable electrochemical biosensors.</p>
+        </div>
+        <figure class="flow-figure">
+          <div class="flow-stage" role="img" aria-label="Animated schematic of a hydrogel-coated implantable needle biosensor and cyclic voltammetry readout.">
+            <div class="flow-fallback" aria-hidden="true">
+              <i class="flow-fallback-needle"></i>
+              <i class="flow-fallback-coating"></i>
+              <i class="flow-fallback-gel"></i>
+            </div>
+            <canvas data-fluid aria-hidden="true"></canvas>
+            <canvas data-particles aria-hidden="true"></canvas>
+          </div>
+          <figcaption><button type="button" data-motion hidden>Pause animation</button></figcaption>
+        </figure>
       </div>
     </section>
 
@@ -758,6 +917,645 @@
       photos.forEach((photo,index)=>{photo.tabIndex=0;photo.setAttribute("role","button");photo.setAttribute("aria-label","Enlarge "+photo.alt);photo.addEventListener("click",()=>show(index));photo.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();show(index)}})});
       close.addEventListener("click",hide);lightbox.querySelector(".photo-lightbox__previous").addEventListener("click",()=>show(current-1));lightbox.querySelector(".photo-lightbox__next").addEventListener("click",()=>show(current+1));lightbox.addEventListener("click",event=>{if(event.target===lightbox)hide()});document.addEventListener("keydown",event=>{if(lightbox.hidden)return;if(event.key==="Escape")hide();if(event.key==="ArrowLeft")show(current-1);if(event.key==="ArrowRight")show(current+1)});
     })();
+  </script>
+  <script id="hero-motion-script">
+(() => {
+  const root = document.getElementById("top");
+  const stage = root.querySelector(".flow-stage");
+  const fluid = root.querySelector("[data-fluid]");
+  const flecks = root.querySelector("[data-particles]");
+  const motion = root.querySelector("[data-motion]");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const ink = flecks.getContext("2d");
+  const gl = fluid.getContext("webgl", { alpha: true, antialias: false, premultipliedAlpha: false });
+  const tipPosition = [0.0, -0.67, 0.78];
+  const tailPosition = [0.0, 1.13, 0.78];
+  const vertexSource = "attribute vec2 aPosition; void main(){ gl_Position=vec4(aPosition,0.0,1.0); }";
+  const fragmentSource = `
+    precision highp float;
+    uniform vec2 uResolution;
+    uniform vec2 uPointer;
+    uniform float uTime;
+    uniform float uSense;
+    const vec3 needleTip=vec3(${tipPosition.map(value => value.toFixed(3)).join(",")});
+    const vec3 needleShaft=vec3(${tailPosition.map(value => value.toFixed(3)).join(",")});
+    mat2 rot(float x){return mat2(cos(x),-sin(x),sin(x),cos(x));}
+    vec2 needleProfile(vec3 p) {
+      vec3 axis=needleShaft-needleTip;
+      float along=dot(p-needleTip,axis)/dot(axis,axis);
+      return vec2(along,length(p-needleTip-axis*clamp(along,0.0,1.0)));
+    }
+    float coreRadius(float along) {
+      return 0.048*smoothstep(0.0,0.24,along);
+    }
+    float coreDistance(vec3 p) {
+      vec2 profile=needleProfile(p);
+      return profile.y-coreRadius(profile.x);
+    }
+    float blendDrops(float first,float second,float radius) {
+      float h=max(radius-abs(first-second),0.0)/radius;
+      return min(first,second)-h*h*radius*0.25;
+    }
+    float dropDistance(vec3 point,vec3 radius) {
+      return (length(point/radius)-1.0)*min(radius.x,min(radius.y,radius.z));
+    }
+    float fluidDrop(vec3 p) {
+      vec3 q=p-mix(needleTip,needleShaft,0.34);
+      q.xz=rot(0.28+uTime*0.09+uPointer.x*0.90)*q.xz;
+      q.yz=rot(uPointer.y*0.29)*q.yz;
+      q.xy=rot(-0.12*uPointer.x+0.18*uPointer.y)*q.xy;
+      q.x-=0.052*sin(q.y*4.3+uTime*0.68);
+      q.z-=0.044*sin(q.y*4.6-uTime*0.59+uPointer.y*0.28);
+      float radialPulse=0.019*sin(uTime*0.68);
+      float body=dropDistance(q-vec3(-0.022,0.064,0.011),vec3(0.327+radialPulse,0.401,0.255));
+      float taper=dropDistance(q-vec3(0.019,-0.272,-0.031),vec3(0.183,0.262,0.174));
+      float droplet=blendDrops(body,taper,0.13);
+      return droplet+0.019*sin(q.y*11.8+q.x*6.8-uTime*0.57)*cos(q.z*8.6+uTime*0.45);
+    }
+    vec2 needleSurface(vec3 p) {
+      vec2 profile=needleProfile(p);
+      float needle=profile.y-coreRadius(profile.x);
+      float coatingThickness=0.031*smoothstep(0.015,0.12,profile.x);
+      float coating=max(needle-coatingThickness,(profile.x-0.55)*length(needleShaft-needleTip));
+      return coating<needle ? vec2(coating,2.0) : vec2(needle,1.0);
+    }
+    vec2 gelNeedle(vec3 p) {
+      float gel=fluidDrop(p);
+      vec2 material=needleSurface(p);
+      return gel<material.x ? vec2(gel,0.0) : material;
+    }
+    float surfaceDistance(vec3 point,float material) {
+      return material<0.5 ? fluidDrop(point) : needleSurface(point).x;
+    }
+    vec3 normalAt(vec3 point,float material) {
+      vec2 e=vec2(0.003,0.0);
+      return normalize(vec3(
+        surfaceDistance(point+e.xyy,material)-surfaceDistance(point-e.xyy,material),
+        surfaceDistance(point+e.yxy,material)-surfaceDistance(point-e.yxy,material),
+        surfaceDistance(point+e.yyx,material)-surfaceDistance(point-e.yyx,material)
+      ));
+    }
+    vec3 shadeGold(vec3 normal,vec3 ray,vec3 light) {
+      vec3 reflection=reflect(ray,normal);
+      float stripe=pow(0.5+0.5*sin(8.0*reflection.y+2.0*reflection.x),3.0);
+      float lit=max(0.0,dot(normal,light));
+      float spec=pow(max(0.0,dot(normal,normalize(light-ray))),52.0);
+      float rim=pow(1.0-max(0.0,dot(normal,-ray)),4.0);
+      return vec3(0.52,0.40,0.09)+vec3(0.52,0.51,0.23)*(0.32*lit+0.50*stripe+0.95*spec)+vec3(0.32,0.29,0.15)*rim;
+    }
+    vec2 seeCore(vec3 point,vec3 ray) {
+      float distance=0.002;
+      for(int i=0;i<21;i++){
+        vec3 samplePoint=point+distance*ray;
+        float gap=coreDistance(samplePoint);
+        if(gap<0.0018)return vec2(distance,1.0);
+        distance+=max(0.002,gap*0.76);
+        if(distance>0.18)break;
+      }
+      return vec2(distance,0.0);
+    }
+    vec2 seeNeedle(vec3 point,vec3 ray) {
+      float distance=0.003;
+      for(int i=0;i<34;i++){
+        vec2 sampleSurface=needleSurface(point+distance*ray);
+        if(sampleSurface.x<0.0025)return vec2(distance,sampleSurface.y);
+        distance+=max(0.003,sampleSurface.x*0.81);
+        if(distance>0.86)break;
+      }
+      return vec2(distance,0.0);
+    }
+    vec4 shadeNeedle(vec3 point,vec3 ray,vec3 light,float material) {
+      vec3 n=normalAt(point,material);
+      float ndv=max(0.0,dot(n,-ray));
+      float spec=pow(max(0.0,dot(n,normalize(light-ray))),52.0);
+      vec3 color;
+      float alpha;
+      if(material>1.5){
+        vec2 core=seeCore(point,ray);
+        float edge=pow(1.0-ndv,1.7);
+        float seam=smoothstep(0.530,0.549,needleProfile(point).x);
+        vec3 polymer=vec3(0.15,0.38,0.56)+vec3(0.39,0.53,0.62)*(0.64*edge+0.52*spec+0.19*seam);
+        vec3 axis=needleShaft-needleTip;
+        vec3 corePoint=point+ray*core.x;
+        float along=clamp(needleProfile(corePoint).x,0.0,1.0);
+        vec3 coreNormal=normalize(corePoint-needleTip-axis*along+vec3(0.0,0.00001,0.0));
+        float reflectedCoating=0.27+0.30*edge+0.21*spec+0.08*seam;
+        color=mix(polymer,mix(shadeGold(coreNormal,ray,light),polymer,reflectedCoating),core.y);
+        alpha=mix(0.31+0.55*edge+0.11*seam,0.98,core.y);
+      }else{
+        color=shadeGold(n,ray,light);
+        alpha=1.0-smoothstep(0.925,1.055,needleProfile(point).x);
+      }
+      vec3 sensitiveArea=mix(needleTip,needleShaft,0.088);
+      float sensing=1.0-smoothstep(0.025,0.18,length(point-sensitiveArea));
+      color+=vec3(0.28,0.62,0.86)*uSense*sensing;
+      return vec4(color,alpha);
+    }
+    void main() {
+      vec2 p=(2.0*gl_FragCoord.xy-uResolution)/min(uResolution.x,uResolution.y);
+      vec3 eye=vec3(0.0,1.03,5.75);
+      vec3 look=normalize(vec3(0.0,-0.06,0.0)-eye);
+      vec3 right=normalize(cross(look,vec3(0.0,1.0,0.0)));
+      vec3 up=cross(right,look);
+      vec3 ray=normalize(look*3.58+p.x*right+p.y*up);
+      float dist=3.4;
+      vec2 result=vec2(1.0);
+      vec3 point=eye+dist*ray;
+      bool hit=false;
+      for(int i=0;i<85;i++){
+        point=eye+dist*ray;
+        result=gelNeedle(point);
+        if(result.x<0.0035){hit=true;break;}
+        dist+=max(0.006,result.x*0.80);
+        if(dist>8.2)break;
+      }
+      if(!hit){gl_FragColor=vec4(0.0);return;}
+      vec3 light=normalize(vec3(-0.56,0.79,0.42));
+      if(result.y>0.5){
+        gl_FragColor=clamp(shadeNeedle(point,ray,light,result.y),0.0,1.0);
+        return;
+      }
+      vec3 n=normalAt(point,0.0);
+      vec3 back=normalize(vec3(0.51,0.39,-0.76));
+      float ndv=max(0.0,dot(n,-ray));
+      float rim=pow(1.0-ndv,2.15);
+      float lit=max(0.0,dot(n,light));
+      float rear=max(0.0,dot(n,back));
+      float spec=pow(max(0.0,dot(n,normalize(light-ray))),52.0);
+      vec3 reflection=reflect(ray,n);
+      float caustic=sin(7.0*reflection.y+3.1*reflection.x+1.05*sin(point.z*2.2+uTime*0.54));
+      float folds=pow(0.5+0.5*caustic,6.0)*(0.22+0.78*rear);
+      float iris=0.5+0.5*sin(point.x*2.4+point.z*3.0+uTime*0.66);
+      vec3 color=mix(vec3(0.060,0.145,0.28),vec3(0.15,0.38,0.57),lit*0.66+0.19*iris);
+      color+=vec3(0.26,0.49,0.65)*(rim*0.76+folds*0.37);
+      color+=vec3(0.56,0.76,0.92)*(spec*0.74+pow(max(0.0,dot(n,normalize(back-ray))),18.0)*0.22);
+      float alpha=0.32+0.47*rim+0.14*spec;
+      vec2 through=seeNeedle(point,ray);
+      if(through.y>0.5){
+        vec4 inside=shadeNeedle(point+ray*through.x,ray,light,through.y);
+        float transmitted=(0.84-0.39*rim)*inside.a;
+        color=mix(color,inside.rgb,transmitted);
+        alpha=alpha+(1.0-alpha)*inside.a;
+      }
+      gl_FragColor=vec4(clamp(color,0.0,1.0),alpha);
+    }
+  `;
+
+  function buildProgram() {
+    if (!gl) return null;
+    function compile(type, source) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      if (gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return shader;
+      gl.deleteShader(shader);
+      return null;
+    }
+    const vertex = compile(gl.VERTEX_SHADER, vertexSource);
+    const fragment = compile(gl.FRAGMENT_SHADER, fragmentSource);
+    if (!vertex || !fragment) return null;
+    const program = gl.createProgram();
+    gl.attachShader(program, vertex);
+    gl.attachShader(program, fragment);
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
+    gl.useProgram(program);
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+    const position = gl.getAttribLocation(program, "aPosition");
+    gl.enableVertexAttribArray(position);
+    gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+    return {
+      size: gl.getUniformLocation(program, "uResolution"),
+      time: gl.getUniformLocation(program, "uTime"),
+      sense: gl.getUniformLocation(program, "uSense"),
+      pointer: gl.getUniformLocation(program, "uPointer")
+    };
+  }
+
+  const program = buildProgram();
+  const lights = Array.from({ length: 49 }, (_, index) => {
+    const phase = (index * 0.61803398875) % 1;
+    return {
+      phase,
+      lane: Math.sin(index * 13.19) * 0.17,
+      depth: 0.28 + 0.72 * ((index * 0.395187) % 1),
+      warm: index % 12 === 0
+    };
+  });
+  let playing = !reduced.matches;
+  let visible = true;
+  let ticking = 0;
+  let time = 0.23;
+  let last = 0;
+  let targetX = 0;
+  let targetY = 0;
+  let pointerX = 0;
+  let pointerY = 0;
+
+  const arrivals = [
+    { x: -0.15, y: -0.13, offset: 0.00 },
+    { x: -0.10, y: -0.185, offset: 0.12 },
+    { x: 0.09, y: -0.15, offset: 0.27 },
+    { x: 0.15, y: -0.08, offset: 0.39 }
+  ];
+  const cameraLength = Math.hypot(1.09, 5.75);
+  const cameraUpY = 5.75 / cameraLength;
+  const cameraUpZ = -1.09 / cameraLength;
+  function needlePoint(along) {
+    const [x, y, z] = tipPosition.map((start, i) =>
+      start + (tailPosition[i] - start) * along - [0, 1.03, 5.75][i]);
+    const depth = y * cameraUpZ - z * cameraUpY;
+    const shortSide = Math.min(flecks.width, flecks.height);
+    return [
+      (flecks.width + 3.58 * x / depth * shortSide) / 2,
+      (flecks.height - 3.58 * (cameraUpY * y + cameraUpZ * z) / depth * shortSide) / 2
+    ];
+  }
+  function smooth(from, to, value) {
+    const pos = Math.max(0, Math.min(1, (value - from) / (to - from)));
+    return pos * pos * (3 - 2 * pos);
+  }
+  function cvCurrent(potential, reverse) {
+    const forwardPeak = Math.exp(-Math.pow((potential - 0.69) / (potential < 0.69 ? 0.12 : 0.23), 2));
+    const reversePeak = Math.exp(-Math.pow((potential - 0.32) / (potential < 0.32 ? 0.21 : 0.11), 2));
+    const turnaround = 0.04 + 0.34 * Math.exp(-Math.pow(0.31 / 0.23, 2));
+    return reverse ? turnaround * potential - 0.34 * reversePeak : 0.04 * potential + 0.34 * forwardPeak;
+  }
+  const pulseStart = 2.55;
+  const pulseArrival = 4.48;
+  const scanComplete = 6.65;
+
+  function roundWire(points, radius) {
+    const path = [points[0]];
+    for (let index = 1; index < points.length - 1; index++) {
+      const [previous, corner, next] = points.slice(index - 1, index + 2);
+      const before = Math.hypot(previous[0] - corner[0], previous[1] - corner[1]);
+      const after = Math.hypot(next[0] - corner[0], next[1] - corner[1]);
+      if (before === 0 || after === 0) continue;
+      const trim = Math.min(radius, before * 0.44, after * 0.44);
+      const start = corner.map((value, axis) => value + (previous[axis] - value) * trim / before);
+      const end = corner.map((value, axis) => value + (next[axis] - value) * trim / after);
+      for (let step = 0; step <= 6; step++) {
+        const t = step / 6;
+        const rest = 1 - t;
+        path.push(corner.map((value, axis) =>
+          rest * rest * start[axis] + 2 * rest * t * value + t * t * end[axis]));
+      }
+    }
+    path.push(points[points.length - 1]);
+    return path;
+  }
+
+  function tracePulse(path, phase, scale) {
+    if (phase < pulseStart || phase > pulseArrival) return;
+    const progress = (phase - pulseStart) / (pulseArrival - pulseStart);
+    const segments = [];
+    let totalLength = 0;
+    for (let index = 1; index < path.length; index++) {
+      const from = path[index - 1];
+      const to = path[index];
+      const length = Math.hypot(to[0] - from[0], to[1] - from[1]);
+      if (!length) continue;
+      segments.push({ from, to, length, start: totalLength });
+      totalLength += length;
+    }
+
+    const front = totalLength * progress;
+    const behind = Math.max(0, front - 42 * scale);
+    let head = path[0];
+    ink.save();
+    ink.strokeStyle = "#9be0ff";
+    ink.lineWidth = 2.1 * scale;
+    ink.shadowColor = "#52b9ff";
+    ink.shadowBlur = 10 * scale;
+    ink.beginPath();
+    for (const segment of segments) {
+      const start = Math.max(behind, segment.start);
+      const end = Math.min(front, segment.start + segment.length);
+      if (end <= start) continue;
+      const fromFraction = (start - segment.start) / segment.length;
+      const toFraction = (end - segment.start) / segment.length;
+      const dx = segment.to[0] - segment.from[0];
+      const dy = segment.to[1] - segment.from[1];
+      ink.moveTo(segment.from[0] + dx * fromFraction, segment.from[1] + dy * fromFraction);
+      head = [segment.from[0] + dx * toFraction, segment.from[1] + dy * toFraction];
+      ink.lineTo(head[0], head[1]);
+    }
+    ink.stroke();
+    ink.fillStyle = "#dbf7ff";
+    ink.shadowBlur = 12 * scale;
+    ink.beginPath();
+    ink.arc(head[0], head[1], 2.25 * scale, 0, Math.PI * 2);
+    ink.fill();
+    ink.restore();
+  }
+
+  function drawCircuitPackage(wire, width, height, scale, signal) {
+    const rail = width * 0.916;
+    const chipY = height * 0.49;
+    const pinLength = 6 * scale;
+    const halfChipWidth = 12 * scale;
+    const halfChipHeight = 16 * scale;
+
+    function solderPad(x, y, radius) {
+      ink.lineWidth = 0.85 * scale;
+      ink.fillStyle = "#101f30";
+      ink.strokeStyle = "#729dbbb7";
+      ink.beginPath();
+      ink.arc(x, y, radius, 0, Math.PI * 2);
+      ink.fill();
+      ink.stroke();
+      ink.fillStyle = "#b9d4e4";
+      ink.beginPath();
+      ink.arc(x, y, radius * 0.35, 0, Math.PI * 2);
+      ink.fill();
+    }
+
+    const tapX = rail - 31 * scale;
+    const etches = [
+      [[width * 0.75, height * 0.277], [tapX - 11 * scale, height * 0.277],
+        [tapX, height * 0.303], [tapX, chipY - 9 * scale], [rail - halfChipWidth, chipY - 9 * scale]],
+      [[rail - halfChipWidth, chipY + 9 * scale], [tapX, chipY + 9 * scale],
+        [tapX, height * 0.683], [tapX - 11 * scale, height * 0.714], [width * 0.76, height * 0.714]]
+    ];
+
+    ink.save();
+    for (const branch of etches) {
+      const route = roundWire(branch, 5 * scale);
+      ink.strokeStyle = "#6d9bb84f";
+      ink.lineWidth = 1.05 * scale;
+      ink.beginPath();
+      ink.moveTo(route[0][0], route[0][1]);
+      for (const [x, y] of route.slice(1)) ink.lineTo(x, y);
+      ink.stroke();
+    }
+    solderPad(etches[0][0][0], etches[0][0][1], 2.45 * scale);
+    solderPad(etches[1][4][0], etches[1][4][1], 2.45 * scale);
+    solderPad(wire[0][0], wire[0][1], 2.95 * scale);
+    const output = wire[wire.length - 1];
+    solderPad(output[0] - 3.3 * scale, output[1], 2.45 * scale);
+
+    ink.strokeStyle = "#9fb7c7b8";
+    ink.lineWidth = 1.28 * scale;
+    for (const side of [-1, 1]) {
+      const edge = rail + side * halfChipWidth;
+      for (const row of [-9, -3, 3, 9]) {
+        ink.beginPath();
+        ink.moveTo(edge, chipY + row * scale);
+        ink.lineTo(edge + side * pinLength, chipY + row * scale);
+        ink.stroke();
+      }
+    }
+
+    const face = ink.createLinearGradient(rail - halfChipWidth, chipY - halfChipHeight, rail + halfChipWidth, chipY + halfChipHeight);
+    face.addColorStop(0, "#293f53");
+    face.addColorStop(1, "#122132");
+    ink.fillStyle = face;
+    ink.strokeStyle = "#5d819b";
+    ink.lineWidth = 0.95 * scale;
+    ink.beginPath();
+    const chipBounds = [rail - halfChipWidth, chipY - halfChipHeight, halfChipWidth * 2, halfChipHeight * 2];
+    if (typeof ink.roundRect === "function") ink.roundRect(...chipBounds, 3 * scale);
+    else ink.rect(...chipBounds);
+    ink.fill();
+    ink.stroke();
+    ink.beginPath();
+    ink.fillStyle = "#7b9db6";
+    ink.arc(rail - 6 * scale, chipY - 10 * scale, 1.25 * scale, 0, Math.PI * 2);
+    ink.fill();
+
+    ink.strokeStyle = `rgba(141,201,236,${0.34 + signal * 0.36})`;
+    ink.lineWidth = 0.9 * scale;
+    ink.beginPath();
+    ink.moveTo(rail, chipY - 7 * scale);
+    ink.lineTo(rail, chipY + 7 * scale);
+    ink.stroke();
+    ink.restore();
+  }
+
+  function drawReadout(phase, response) {
+    const width = flecks.width;
+    const height = flecks.height;
+    const scale = Math.max(0.9, width / 520);
+    const active = needlePoint(0.088);
+    const tail = needlePoint(0.974);
+
+    for (const dot of arrivals) {
+      const progress = smooth(0.48 + dot.offset, 2.32 + dot.offset, phase);
+      const opacity = smooth(0.44 + dot.offset, 0.95 + dot.offset, phase) *
+        (1 - smooth(2.28 + dot.offset, 2.78 + dot.offset, phase));
+      const drift = Math.sin(progress * Math.PI) * 0.03;
+      const x = active[0] + width * (dot.x * (1 - progress) + drift);
+      const y = active[1] + height * (dot.y * (1 - progress) - 0.76 * drift);
+      ink.globalAlpha = opacity * 0.84;
+      ink.fillStyle = "#c7edff";
+      ink.shadowColor = "#76caff";
+      ink.shadowBlur = 5 * scale;
+      ink.beginPath();
+      ink.arc(x, y, 1.65 * scale, 0, Math.PI * 2);
+      ink.fill();
+    }
+    ink.globalAlpha = 1;
+    ink.shadowBlur = 0;
+
+    if (response > 0.01) {
+      const halo = 15 * scale;
+      const light = ink.createRadialGradient(active[0], active[1], 0, active[0], active[1], halo);
+      light.addColorStop(0, `rgba(205,241,255,${0.53 * response})`);
+      light.addColorStop(0.30, `rgba(103,194,243,${0.29 * response})`);
+      light.addColorStop(1, "rgba(103,194,243,0)");
+      ink.fillStyle = light;
+      ink.fillRect(active[0] - halo, active[1] - halo, 2 * halo, 2 * halo);
+    }
+
+    const left = width * 0.072;
+    const right = width * 0.457;
+    const floor = height * 0.907;
+    const ceiling = height * 0.690;
+    const baseline = (floor + ceiling) / 2;
+    const joint = [left * 0.79, baseline - cvCurrent(0, false) * (floor - ceiling)];
+    const read = smooth(pulseArrival, pulseArrival + 0.35, phase) * (1 - smooth(7.16, 8.35, phase));
+    const wire = roundWire([
+      tail,
+      [tail[0] + 12 * scale, tail[1] - 14 * scale],
+      [width * 0.862, tail[1] - 14 * scale],
+      [width * 0.916, tail[1] + 12 * scale],
+      [width * 0.916, height * 0.905],
+      [width * 0.882, height * 0.945],
+      [left * 0.77, height * 0.945],
+      [left * 0.53, height * 0.916],
+      [left * 0.53, joint[1] + 9 * scale],
+      joint,
+      [left, joint[1]]
+    ], 11 * scale);
+    ink.lineCap = "round";
+    ink.lineJoin = "round";
+    ink.lineWidth = scale * 1.5;
+    ink.strokeStyle = `rgba(138,190,230,${0.32 + read * 0.28})`;
+    ink.beginPath();
+    ink.moveTo(wire[0][0], wire[0][1]);
+    for (const [x, y] of wire.slice(1)) ink.lineTo(x, y);
+    ink.stroke();
+    drawCircuitPackage(wire, width, height, scale, read);
+    tracePulse([active, ...wire], phase, scale);
+
+    const reveal = Math.max(0, Math.min(1, (phase - pulseArrival) / (scanComplete - pulseArrival)));
+    const fade = 1 - smooth(7.16, 8.35, phase);
+    const chartWidth = right - left;
+    function traceScan(reach, color, lineWidth) {
+      const segments = Math.round(100 * reach);
+      ink.strokeStyle = color;
+      ink.lineWidth = lineWidth;
+      ink.beginPath();
+      for (let i = 0; i <= segments; i++) {
+        const reverse = i > 50;
+        const potential = (reverse ? 100 - i : i) / 50;
+        const x = left + chartWidth * potential;
+        const y = baseline - cvCurrent(potential, reverse) * (floor - ceiling);
+        if (i === 0) ink.moveTo(x, y);
+        else ink.lineTo(x, y);
+      }
+      ink.stroke();
+    }
+    traceScan(1, "#9ed1f284", 1.18 * scale);
+    traceScan(reveal, `rgba(160,223,255,${fade})`, 1.82 * scale);
+  }
+
+  function drawParticles() {
+    if (!ink) return;
+    const width = flecks.width;
+    const height = flecks.height;
+    ink.clearRect(0, 0, width, height);
+    for (const dot of lights) {
+      const progress = (dot.phase + time * (0.032 + 0.018 * dot.depth)) % 1;
+      const x = 0.12 + progress * 0.75 + pointerX * dot.depth * 0.025;
+      const y = 0.54 + dot.lane - Math.sin(progress * 6.0 + dot.phase * 1.65 + time * 0.21) * 0.11;
+      const opacity = Math.sin(Math.PI * progress) * (0.17 + dot.depth * 0.59);
+      const size = (0.65 + dot.depth * 1.28) * width / 520;
+      ink.globalAlpha = opacity;
+      ink.fillStyle = dot.warm ? "#ffe1aa" : "#b8e6ff";
+      if (dot.depth > 0.82) {
+        ink.shadowColor = dot.warm ? "#d3a65e" : "#72beff";
+        ink.shadowBlur = size * 4;
+      }
+      ink.beginPath();
+      ink.ellipse(x * width, y * height, size * 1.2, size, -0.23, 0, Math.PI * 2);
+      ink.fill();
+      ink.shadowBlur = 0;
+    }
+    ink.globalAlpha = 1;
+  }
+
+  function draw() {
+    const phase = time % 8.4;
+    const response = smooth(2.10, 2.57, phase) * (1 - smooth(3.04, 4.36, phase));
+    if (program) {
+      gl.viewport(0, 0, fluid.width, fluid.height);
+      gl.uniform2f(program.size, fluid.width, fluid.height);
+      gl.uniform1f(program.time, time);
+      gl.uniform1f(program.sense, response);
+      gl.uniform2f(program.pointer, pointerX, pointerY);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    drawParticles();
+    if (ink && flecks.width > 1 && flecks.height > 1) drawReadout(phase, response);
+  }
+
+  function resize() {
+    const width = stage.clientWidth;
+    const height = stage.clientHeight;
+    if (!width || !height) return;
+    const ratio = Math.min(devicePixelRatio || 1, 1.2, 580 / width);
+    [fluid, flecks].forEach(canvas => {
+      canvas.width = Math.max(1, Math.round(width * ratio));
+      canvas.height = Math.max(1, Math.round(height * ratio));
+    });
+    draw();
+    if (program) stage.setAttribute("data-rendered", "3d");
+  }
+
+  function tick(now) {
+    ticking = 0;
+    if (!playing || !visible || document.hidden) return;
+    if (last === 0 || now - last >= 32) {
+      time += last ? Math.min((now - last) / 1000, .08) : 0.02;
+      last = now;
+      pointerX += (targetX - pointerX) * 0.085;
+      pointerY += (targetY - pointerY) * 0.085;
+      draw();
+    }
+    ticking = requestAnimationFrame(tick);
+  }
+
+  function schedule() {
+    if (ticking) cancelAnimationFrame(ticking);
+    ticking = 0;
+    last = 0;
+    if (playing && visible && !document.hidden) ticking = requestAnimationFrame(tick);
+  }
+
+  function localizeMotion() {
+    const isChinese = document.documentElement.lang === "zh-CN";
+    motion.textContent = isChinese
+      ? (playing ? "暂停动效" : "播放动效")
+      : (playing ? "Pause animation" : "Play animation");
+    stage.setAttribute("aria-label", isChinese
+      ? "针尖垂直朝下的植入式电化学生物传感器示意图。半透明流体包覆带水凝胶涂层的针电极，光点沿线路板走线传到循环伏安曲线。"
+      : "Animated schematic of a hydrogel-coated implantable electrochemical needle biosensor. The signal travels along a circuit to a cyclic voltammetry trace.");
+  }
+
+  function updateControl() {
+    localizeMotion();
+    schedule();
+  }
+
+  stage.addEventListener("pointermove", event => {
+    if (!playing || event.pointerType === "touch" || !flecks.width || !flecks.height) return;
+    const frame = stage.getBoundingClientRect();
+    const center = needlePoint(0.34);
+    const horizontal = (event.clientX - frame.left) / frame.width - center[0] / flecks.width;
+    const vertical = (event.clientY - frame.top) / frame.height - center[1] / flecks.height;
+    const distance = Math.hypot(horizontal, vertical);
+    const near = 1 - smooth(0.09, 0.46, distance);
+    targetX = Math.max(-1, Math.min(1, horizontal * 4.6)) * near;
+    targetY = Math.max(-1, Math.min(1, -vertical * 4.6)) * near;
+  });
+  stage.addEventListener("pointerleave", () => { targetX = targetY = 0; });
+  motion.addEventListener("click", () => { playing = !playing; updateControl(); });
+  reduced.addEventListener("change", event => { if (event.matches) playing = false; updateControl(); });
+  document.addEventListener("visibilitychange", schedule);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }).observe(stage);
+  new ResizeObserver(resize).observe(stage);
+  const header = document.querySelector("body > .header");
+  function updateHeaderTheme() {
+    const heroVisible = root.getBoundingClientRect().bottom > header.getBoundingClientRect().bottom + 1;
+    header.toggleAttribute("data-hero-theme", heroVisible);
+  }
+
+  let headerFrame = 0;
+  function scheduleHeaderTheme() {
+    if (headerFrame) return;
+    headerFrame = requestAnimationFrame(() => {
+      headerFrame = 0;
+      updateHeaderTheme();
+    });
+  }
+
+  window.addEventListener("scroll", scheduleHeaderTheme, { passive: true });
+  window.addEventListener("resize", scheduleHeaderTheme);
+  new ResizeObserver(scheduleHeaderTheme).observe(root);
+  new MutationObserver(localizeMotion).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["lang"]
+  });
+
+  resize();
+  updateHeaderTheme();
+  motion.hidden = false;
+  updateControl();
+})();
   </script>
 </body>
 </html>
