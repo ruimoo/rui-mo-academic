@@ -381,8 +381,8 @@
         <div class="output-panel" id="papersPanel" role="tabpanel" aria-labelledby="papersTab" data-output-panel="papers">
         <article class="pub"><div class="year">2026</div><div><span class="journal">Preprint</span><h3>Kinetically Controlled Internal Gelation Enables Room-Temperature Ambient-Air Drying of Cellulose–Alginate Foams</h3><p class="authors">Weixuan Wang¹, <strong>Rui Mo¹</strong> &amp; Cordt Zollfrank*</p></div></article>
         <article class="pub"><div class="year">2026</div><div><span class="journal">ChemRxiv Preprint</span><h3>Tuning the Permeability–Selectivity Balance of Polyamide Nanofiltration Membranes with Functionalized MoS₂ Nanosheets and Hyperbranched Polyester</h3><p class="authors"><strong>Rui Mo</strong> &amp; Changwei Zhao*</p><p class="volume"><span data-zh="DOI：" data-en="DOI: ">DOI：</span>10.26434/chemrxiv.15007538/v1</p></div><a class="go" href="https://doi.org/10.26434/chemrxiv.15007538/v1" target="_blank" rel="noopener noreferrer" aria-label="Open ChemRxiv preprint via DOI">DOI ↗</a></article>
+        <article class="pub"><div class="year">2026</div><div><span class="journal">Journal of Membrane Science</span><h3>Interfacial construction of PIM-based interlayers in nanofiltration membranes for efficient saline wastewater treatment</h3><p class="authors">Wenjing Tang, Bojun Li, Boyuan Xuan, Shaomin Liu, <strong>Rui Mo</strong>, Sihan Shao, Yushuang Liang, Yanwen Wei & Changwei Zhao</p><p class="volume"><span data-zh="第 738 卷，A 辑 · 文章编号 " data-en="Vol. 738, Part A · Article ">第 738 卷，A 辑 · 文章编号 </span>124779</p></div><a class="go" href="https://doi.org/10.1016/j.memsci.2025.124779" target="_blank" rel="noreferrer" aria-label="Open publication via DOI">DOI ↗</a></article>
         <article class="pub"><div class="year">2025</div><div><span class="journal">Desalination</span><h3>Enhanced boron rejection and permeability of thin-film nanocomposite membranes via g-C₃N₄-tuned diffusion and reaction</h3><p class="authors">Junliang Huang*, Boyuan Xuan, Yanwen Ma, <strong>Rui Mo</strong>, Jiekai Wang & Changwei Zhao*</p><p class="volume"><span data-zh="文章编号：" data-en="Article ">文章编号：</span>118902</p></div><a class="go" href="https://www.sciencedirect.com/science/article/abs/pii/S0011916425003777" target="_blank" rel="noreferrer" aria-label="Open publication article">Article ↗</a></article>
-        <article class="pub"><div class="year" aria-hidden="true"></div><div><span class="journal">Journal of Membrane Science</span><h3>Interfacial construction of PIM-based interlayers in nanofiltration membranes for efficient saline wastewater treatment</h3><p class="authors">Wenjing Tang, Bojun Li, Boyuan Xuan, Shaomin Liu, <strong>Rui Mo</strong>, Sihan Shao, Yushuang Liang, Yanwen Wei & Changwei Zhao</p><p class="volume"><span data-zh="文章编号：" data-en="Article ">文章编号：</span>124779</p></div><a class="go" href="https://doi.org/10.1016/j.memsci.2025.124779" target="_blank" rel="noreferrer" aria-label="Open publication via DOI">DOI ↗</a></article>
         <article class="pub"><div class="year">2023</div><div><span class="journal">Nature Communications</span><h3>Polyamide membranes with nanoscale ordered structures for fast permeation and highly selective ion-ion separation</h3><p class="authors">Changwei Zhao*, Yanjun Zhang, Yuewen Jia, Bojun Li, Wenjing Tang, Chuning Shang, <strong>Rui Mo</strong>, Pei Li, Shaomin Liu & Sui Zhang*</p><p class="volume"><span data-zh="卷 14(1) · 文章编号 " data-en="Volume 14(1) · Article ">卷 14(1) · 文章编号 </span>1112</p></div><a class="go" href="https://doi.org/10.1038/s41467-023-36848-8" target="_blank" rel="noreferrer" aria-label="Open publication via DOI">DOI ↗</a></article>
         </div>
         <div class="output-panel" id="patentsPanel" role="tabpanel" aria-labelledby="patentsTab" data-output-panel="patents" hidden>
@@ -479,12 +479,38 @@
     document.querySelectorAll('.project-meta[data-zh*="Research Assistant Project"]').forEach(el=>el.dataset.zh="慕尼黑工业大学 · 研究助理项目");
     const localizedMethodNodes=[...document.querySelectorAll(".project-methods")].map(el=>[...el.childNodes].find(node=>node.nodeType===Node.TEXT_NODE&&node.nodeValue.trim())).filter(Boolean);
     localizedMethodNodes.forEach(node=>{const en=node.nodeValue.trim();node.en=en;node.zh=zhText[en]||en});
-    let lang="en";
-    const patentLinks=[...document.querySelectorAll(".patent-link[data-patent-id]")];
-    const updatePatentLinks=()=>patentLinks.forEach(link=>link.href=`https://patents.google.com/patent/${link.dataset.patentId}/${lang}`);
-    document.querySelectorAll("[data-zh]").forEach(el=>el.textContent=el.dataset.en);updatePatentLinks();zhLabel.style.fontWeight="400";zhLabel.style.color="#98a3b2";enLabel.style.fontWeight="700";enLabel.style.color="#102a4c";
-    button.addEventListener("click",()=>{lang=lang==="zh"?"en":"zh";document.documentElement.lang=lang==="zh"?"zh-CN":"en";document.querySelectorAll("[data-zh]").forEach(el=>el.textContent=el.dataset[lang]);updatePatentLinks();zhLabel.tagName;zhLabel.style.fontWeight=lang==="zh"?"700":"400";zhLabel.style.color=lang==="zh"?"#102a4c":"#98a3b2";enLabel.style.fontWeight=lang==="en"?"700":"400";enLabel.style.color=lang==="en"?"#102a4c":"#98a3b2"});
-    button.addEventListener("click",()=>localizedMethodNodes.forEach(node=>node.nodeValue=` ${node[lang]}`));
+    const languagePreferenceKey = "rui-mo-site-language";
+    const patentLinks = [...document.querySelectorAll(".patent-link[data-patent-id]")];
+    let lang = "en";
+    try {
+      if (localStorage.getItem(languagePreferenceKey) === "zh") lang = "zh";
+    } catch {
+      // The language switch still works when browser storage is unavailable.
+    }
+
+    function applyLanguage() {
+      const isChinese = lang === "zh";
+      document.documentElement.lang = isChinese ? "zh-CN" : "en";
+      document.querySelectorAll("[data-zh]").forEach(el => el.textContent = el.dataset[lang]);
+      localizedMethodNodes.forEach(node => node.nodeValue = ` ${node[lang]}`);
+      patentLinks.forEach(link => link.href = `https://patents.google.com/patent/${link.dataset.patentId}/${lang}`);
+      button.setAttribute("aria-label", isChinese ? "切换到英文" : "Switch to Chinese");
+      zhLabel.style.fontWeight = isChinese ? "700" : "400";
+      zhLabel.style.color = isChinese ? "#102a4c" : "#98a3b2";
+      enLabel.style.fontWeight = isChinese ? "400" : "700";
+      enLabel.style.color = isChinese ? "#98a3b2" : "#102a4c";
+    }
+
+    applyLanguage();
+    button.addEventListener("click", () => {
+      lang = lang === "zh" ? "en" : "zh";
+      applyLanguage();
+      try {
+        localStorage.setItem(languagePreferenceKey, lang);
+      } catch {
+        // Keep the current page in the selected language.
+      }
+    });
     const headerNavLinks=[...document.querySelectorAll('.header nav a[href^="#"]')],navSections=headerNavLinks.map(link=>document.querySelector(link.getAttribute("href"))).filter(Boolean);
     const navObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){headerNavLinks.forEach(link=>link.classList.toggle("is-current",link.getAttribute("href")===`#${entry.target.id}`))}})},{rootMargin:"-30% 0px -60% 0px",threshold:0});
     navSections.forEach(section=>navObserver.observe(section));
@@ -499,7 +525,25 @@
     researchCards.forEach(card=>card.addEventListener("click",()=>{lastResearchTrigger=card;setResearchPanel(card.dataset.researchPanel)}));
     researchClose.addEventListener("click",()=>setResearchPanel(researchPanel));
     researchDetail.addEventListener("click",event=>{if(event.target===researchDetail)setResearchPanel(researchPanel)});
-    document.addEventListener("keydown",event=>{if(event.key==="Escape"){if(researchPanel)setResearchPanel(researchPanel);closeMenu()}});
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        if (researchPanel) setResearchPanel(researchPanel);
+        closeMenu();
+      }
+      if (!researchPanel || event.key !== "Tab") return;
+
+      const focusable = [...researchDetail.querySelectorAll("button:not([disabled]), a[href]")]
+        .filter(element => element.tabIndex >= 0 && element.getClientRects().length > 0);
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const current = document.activeElement;
+      const boundary = event.shiftKey ? first : last;
+
+      if (!focusable.includes(current) || current === boundary) {
+        event.preventDefault();
+        (event.shiftKey ? last : first)?.focus();
+      }
+    });
     function scholarNumber(value){const parsed=Number(value);return Number.isFinite(parsed)?parsed:null}
     async function refreshScholarMetrics(){
       try{
