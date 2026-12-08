@@ -292,6 +292,9 @@
     #research .research-card-button:is(:hover, :focus-visible) h3::after {
       opacity: 1;
     }
+    #research .research-card-button:focus-visible h3::after {
+      transition: none;
+    }
 
     /* Phone and tablet layouts share natural heading wraps and visible card affordances. */
     @media (max-width: 1200px), (max-width: 1366px) and (orientation: landscape) and (any-pointer: coarse) {
