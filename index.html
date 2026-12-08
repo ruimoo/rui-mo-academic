@@ -141,7 +141,7 @@
       .research:has(.research-card-button[data-research-panel="biosensing"]:is(:hover,:focus-visible)) .research-spiral-bg .biosensing,
       .research:has(.research-card-button[data-research-panel="hydrogel"]:is(:hover,:focus-visible)) .research-spiral-bg .hydrogel,
       .research:has(.research-card-button[data-research-panel="membranes"]:is(:hover,:focus-visible)) .research-spiral-bg .membranes,
-      .research:has(.research-card-button[data-research-panel="cellulose"]:is(:hover,:focus-visible)) .research-spiral-bg .cellulose{filter:brightness(1.07) saturate(1.08)}
+      .research:has(.research-card-button[data-research-panel="cellulose"]:is(:hover,:focus-visible)) .research-spiral-bg .cellulose{filter:brightness(.95)}
       .research-card-button,.research-card-button[data-research-panel]{inset:auto!important;width:auto!important;height:auto!important;min-height:0!important;padding:0!important;background:transparent!important;clip-path:none!important;filter:none!important;overflow:visible!important;z-index:2}
       .research-card-button:after{content:none!important}
       .research-card-button:hover,.research-card-button:focus-visible{background:rgba(255,255,255,.18)!important;box-shadow:none!important;filter:none!important}
@@ -267,6 +267,32 @@
       #research .research-card-button .research-card-meta{padding-top:8px!important}
     }
 
+    #research .research-card-meta small {
+      color: #354e64;
+    }
+    #research .research-card-button[data-research-panel="hydrogel"] h3 {
+      overflow-wrap: normal;
+    }
+    #research .research-card-button h3 {
+      position: relative;
+    }
+    #research .research-card-button h3::after {
+      content: "";
+      position: absolute;
+      inset-inline-end: calc(100% + .35em);
+      inset-block-start: .4em;
+      width: .38em;
+      height: .38em;
+      border: solid var(--navy2);
+      border-width: 1.5px 1.5px 0 0;
+      transform: rotate(45deg);
+      opacity: 0;
+      transition: opacity .2s ease;
+    }
+    #research .research-card-button:is(:hover, :focus-visible) h3::after {
+      opacity: 1;
+    }
+
     /* Phone and tablet layouts share natural heading wraps and visible card affordances. */
     @media (max-width: 1200px), (max-width: 1366px) and (orientation: landscape) and (any-pointer: coarse) {
       #top h1 {
@@ -275,20 +301,15 @@
       #top h1 span {
         display: inline;
       }
+    }
+
+    @media (max-width: 1200px), (max-height: 720px), (max-width: 1366px) and (orientation: landscape) and (any-pointer: coarse) {
       #research .research-card-button h3 {
-        position: relative;
         padding-inline-end: 1.15em;
       }
       #research .research-card-button h3::after {
-        content: "";
-        position: absolute;
         inset-inline-end: .2em;
-        inset-block-start: .4em;
-        width: .38em;
-        height: .38em;
-        border: solid var(--navy2);
-        border-width: 1.5px 1.5px 0 0;
-        transform: rotate(45deg);
+        opacity: 1;
       }
     }
 
@@ -680,7 +701,7 @@
             <path class="spiral-line" d="M0 620 A620 620 0 0 1 620 0 A380 380 0 0 1 1000 380 A240 240 0 0 1 760 620 A140 140 0 0 1 620 480 A86 86 0 0 1 706 394"/>
           </svg>
           <button class="card research-card-button" type="button" data-research-panel="biosensing" aria-expanded="false" aria-controls="researchDetail"><div class="research-card-main"><h3 data-zh="植入式电化学生物传感" data-en="Implantable Electrochemical Biosensing">植入式电化学生物传感</h3><p data-zh="研究植入式金电极的传感响应与长期稳定性，面向生理环境中的连续生物标志物监测。" data-en="Studying sensing responses and long-term stability of implantable gold electrodes for continuous biomarker monitoring in physiological environments.">研究植入式金电极的传感响应与长期稳定性，面向生理环境中的连续生物标志物监测。</p></div><div class="research-card-meta"><small>Gold electrodes · CV · EIS · Aptamers</small><span class="research-card-action"><span data-zh="查看项目" data-en="View projects">查看项目</span><span class="research-card-arrow" aria-hidden="true">→</span></span></div></button>
-          <button class="card research-card-button" type="button" data-research-panel="hydrogel" aria-expanded="false" aria-controls="researchDetail"><div class="research-card-main"><h3 data-zh="功能水凝胶与生物界面" data-en="Functional Hydrogels & Bio-interfaces">功能水凝胶与生物界面</h3><p data-zh="调控保护涂层的组成、厚度与界面黏附，平衡分子扩散、抗污染能力和传感响应。" data-en="Tuning protective-coating composition, thickness, and adhesion to balance molecular diffusion, biofouling resistance, and sensing response.">调控保护涂层的组成、厚度与界面黏附，平衡分子扩散、抗污染能力和传感响应。</p></div><div class="research-card-meta"><small>Hydrogels · Diffusion · Biofouling</small><span class="research-card-action"><span data-zh="查看项目" data-en="View projects">查看项目</span><span class="research-card-arrow" aria-hidden="true">→</span></span></div></button>
+          <button class="card research-card-button" type="button" data-research-panel="hydrogel" aria-expanded="false" aria-controls="researchDetail"><div class="research-card-main"><h3 data-zh="功能水凝胶与生物界面" data-en="Functional Hydrogels &amp; Biointerfaces">功能水凝胶与生物界面</h3><p data-zh="调控保护涂层的组成、厚度与界面黏附，平衡分子扩散、抗污染能力和传感响应。" data-en="Tuning protective-coating composition, thickness, and adhesion to balance molecular diffusion, biofouling resistance, and sensing response.">调控保护涂层的组成、厚度与界面黏附，平衡分子扩散、抗污染能力和传感响应。</p></div><div class="research-card-meta"><small>Hydrogels · Diffusion · Biofouling</small><span class="research-card-action"><span data-zh="查看项目" data-en="View projects">查看项目</span><span class="research-card-arrow" aria-hidden="true">→</span></span></div></button>
           <button class="card research-card-button" type="button" data-research-panel="membranes" aria-expanded="false" aria-controls="researchDetail"><div class="research-card-main"><h3 data-zh="纳米材料调控的聚酰胺纳滤膜" data-en="Nanomaterial-Regulated Polyamide Nanofiltration Membranes">纳米材料调控的聚酰胺纳滤膜</h3><p data-zh="通过 g-C₃N₄ 与功能化 MoS₂ 调控界面聚合、膜层结构及水和离子传输。" data-en="Using g-C₃N₄ and functionalized MoS₂ to regulate interfacial polymerization, membrane structure, and water-ion transport.">通过 g-C₃N₄ 与功能化 MoS₂ 调控界面聚合、膜层结构及水和离子传输。</p></div><div class="research-card-meta"><small>g-C₃N₄ · MoS₂ · Interfacial polymerization</small><span class="research-card-action"><span data-zh="查看项目" data-en="View projects">查看项目</span><span class="research-card-arrow" aria-hidden="true">→</span></span></div></button>
           <button class="card research-card-button" type="button" data-research-panel="cellulose" aria-expanded="false" aria-controls="researchDetail"><div class="research-card-main"><h3 data-zh="多孔纤维素泡沫" data-en="Porous Cellulose Foams">多孔纤维素泡沫</h3><p data-zh="通过调控配方、凝胶化与干燥过程开发轻质纤维素多孔材料，以调节孔结构、尺寸稳定性和功能性能。" data-en="Developing lightweight cellulose porous materials by controlling formulation, gelation, and drying processes to tune pore structure, dimensional stability, and functional performance.">通过调控配方、凝胶化与干燥过程开发轻质纤维素多孔材料，以调节孔结构、尺寸稳定性和功能性能。</p></div><div class="research-card-meta"><small>Cellulose · Internal gelation · Porous materials</small><span class="research-card-action"><span data-zh="查看项目" data-en="View projects">查看项目</span><span class="research-card-arrow" aria-hidden="true">→</span></span></div></button>
         </div>
@@ -688,13 +709,13 @@
           <div class="research-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="researchDetailTitle" aria-live="polite">
           <button class="research-detail-close" type="button" id="researchDetailClose"><span data-zh="关闭" data-en="Close">关闭</span> ×</button>
           <div class="research-detail-head">
-            <div><span data-zh="研究项目详情" data-en="Research project details">研究项目详情</span><h3 id="researchDetailTitle"><span data-detail-title="biosensing" data-zh="植入式电化学生物传感" data-en="Implantable Electrochemical Biosensing">植入式电化学生物传感</span><span data-detail-title="hydrogel" data-zh="功能水凝胶与生物界面" data-en="Functional Hydrogels & Bio-interfaces" hidden>功能水凝胶与生物界面</span><span data-detail-title="membranes" data-zh="有序聚酰胺纳滤膜" data-en="Ordered Polyamide Nanofiltration Membranes" hidden>有序聚酰胺纳滤膜</span><span data-detail-title="cellulose" data-zh="多孔纤维素泡沫" data-en="Porous Cellulose Foams" hidden>多孔纤维素泡沫</span></h3></div>
+            <div><span data-zh="研究项目详情" data-en="Research project details">研究项目详情</span><h3 id="researchDetailTitle"><span data-detail-title="biosensing" data-zh="植入式电化学生物传感" data-en="Implantable Electrochemical Biosensing">植入式电化学生物传感</span><span data-detail-title="hydrogel" data-zh="功能水凝胶与生物界面" data-en="Functional Hydrogels &amp; Biointerfaces" hidden>功能水凝胶与生物界面</span><span data-detail-title="membranes" data-zh="有序聚酰胺纳滤膜" data-en="Ordered Polyamide Nanofiltration Membranes" hidden>有序聚酰胺纳滤膜</span><span data-detail-title="cellulose" data-zh="多孔纤维素泡沫" data-en="Porous Cellulose Foams" hidden>多孔纤维素泡沫</span></h3></div>
           </div>
           <div data-detail-panel="biosensing" class="research-projects">
             <article class="research-project"><span class="project-number">01</span><h4 data-zh="植入式电化学生物传感" data-en="Implantable Electrochemical Biosensing">植入式电化学生物传感</h4><p class="project-meta">MIT & Broad Institute · Master’s Thesis Research</p><p data-zh="研究植入式电化学生物传感器在生理相关条件下的响应行为，重点评估电极性能、信号稳定性及适配体传感体系的可靠性。" data-en="Investigation of implantable electrochemical biosensors under physiologically relevant conditions, with emphasis on electrode performance, signal stability, and the reliability of aptamer-based sensing systems.">研究植入式电化学生物传感器在生理相关条件下的响应行为，重点评估电极性能、信号稳定性及适配体传感体系的可靠性。</p><p class="project-role"><strong data-zh="我的工作：" data-en="My role:">我的工作：</strong> <span data-zh="金电极准备、基线性能表征、电化学测量及长期信号稳定性分析。" data-en="Gold-electrode preparation, baseline characterization, electrochemical measurements, and long-term signal-stability analysis.">金电极准备、基线性能表征、电化学测量及长期信号稳定性分析。</span></p><p class="project-methods"><strong data-zh="方法：" data-en="Methods:">方法：</strong> Gold electrodes · CV · EIS · Aptamer sensors · Signal analysis</p></article>
           </div>
           <div data-detail-panel="hydrogel" class="research-projects" hidden>
-            <article class="research-project"><span class="project-number">02</span><h4 data-zh="功能水凝胶与生物界面" data-en="Functional Hydrogels & Bio-interfaces">功能水凝胶与生物界面</h4><p class="project-meta">MIT & Broad Institute · Master’s Thesis Project</p><p data-zh="开发用于电化学生物传感器的功能水凝胶保护涂层，关注分子扩散、界面黏附、抗生物污染能力和长期信号稳定性。" data-en="Development of functional hydrogel coatings for electrochemical biosensors, with a focus on molecular diffusion, interfacial adhesion, biofouling resistance, and long-term signal stability.">开发用于电化学生物传感器的功能水凝胶保护涂层，关注分子扩散、界面黏附、抗生物污染能力和长期信号稳定性。</p><p class="project-role"><strong data-zh="我的工作：" data-en="My role:">我的工作：</strong> <span data-zh="水凝胶配方设计、涂层制备、电极界面优化及电化学表征。" data-en="Hydrogel formulation, coating preparation, electrode-interface optimization, and electrochemical characterization.">水凝胶配方设计、涂层制备、电极界面优化及电化学表征。</span></p><p class="project-methods"><strong data-zh="方法：" data-en="Methods:">方法：</strong> Hydrogel formulation · Coating preparation · Diffusion · Biointerfaces</p></article>
+            <article class="research-project"><span class="project-number">02</span><h4 data-zh="功能水凝胶与生物界面" data-en="Functional Hydrogels &amp; Biointerfaces">功能水凝胶与生物界面</h4><p class="project-meta">MIT & Broad Institute · Master’s Thesis Project</p><p data-zh="开发用于电化学生物传感器的功能水凝胶保护涂层，关注分子扩散、界面黏附、抗生物污染能力和长期信号稳定性。" data-en="Development of functional hydrogel coatings for electrochemical biosensors, with a focus on molecular diffusion, interfacial adhesion, biofouling resistance, and long-term signal stability.">开发用于电化学生物传感器的功能水凝胶保护涂层，关注分子扩散、界面黏附、抗生物污染能力和长期信号稳定性。</p><p class="project-role"><strong data-zh="我的工作：" data-en="My role:">我的工作：</strong> <span data-zh="水凝胶配方设计、涂层制备、电极界面优化及电化学表征。" data-en="Hydrogel formulation, coating preparation, electrode-interface optimization, and electrochemical characterization.">水凝胶配方设计、涂层制备、电极界面优化及电化学表征。</span></p><p class="project-methods"><strong data-zh="方法：" data-en="Methods:">方法：</strong> Hydrogel formulation · Coating preparation · Diffusion · Biointerfaces</p></article>
           </div>
           <div data-detail-panel="membranes" class="research-projects" hidden>
             <article class="research-project"><span class="project-number">01</span><h4 data-zh="g-C₃N₄ 调控的有序聚酰胺纳滤膜" data-en="g-C₃N₄-Regulated Ordered Polyamide Nanofiltration Membranes">g-C₃N₄ 调控的有序聚酰胺纳滤膜</h4><p class="project-meta">China Agricultural University · Research Project</p><p data-zh="以尿素为原料制备 g-C₃N₄ 纳米片，并将其引入水相，通过界面聚合调控 PIP 的扩散与反应路径，构建具有纳米有序中空结构的聚酰胺选择层。" data-en="Graphitic carbon nitride nanosheets were synthesized from urea and introduced into the aqueous phase to regulate PIP diffusion and reaction pathways during interfacial polymerization, producing a nanoscale-ordered hollow polyamide selective layer.">以尿素为原料制备 g-C₃N₄ 纳米片，并将其引入水相，通过界面聚合调控 PIP 的扩散与反应路径，构建具有纳米有序中空结构的聚酰胺选择层。</p><p class="project-performance"><strong data-zh="关键发现：" data-en="Key findings:">关键发现：</strong> <span data-zh="Nature Communications（2023）：有序中空纳滤膜的水渗透率达到 105 L·m⁻²·h⁻¹·bar⁻¹，Na₂SO₄ 截留率为 99.4%，Cl⁻/SO₄²⁻ 选择性达到 130。Desalination（2025）：在 150 mg·L⁻¹ g-C₃N₄ 的最优条件下，反渗透膜水通量由 35.8 提升至 46.8 L·m⁻²·h⁻¹，硼去除率由 72.5% 提升至 90.5%，同时保持 99.75% 的 NaCl 截留率。" data-en="Nature Communications (2023): the ordered hollow nanofiltration membrane achieved a water permeance of 105 L·m⁻²·h⁻¹·bar⁻¹, 99.4% Na₂SO₄ rejection, and a Cl⁻/SO₄²⁻ selectivity of 130. Desalination (2025): at the optimal g-C₃N₄ concentration of 150 mg·L⁻¹, the reverse-osmosis membrane increased water flux from 35.8 to 46.8 L·m⁻²·h⁻¹ and boron removal from 72.5% to 90.5%, while maintaining 99.75% NaCl rejection.">Nature Communications（2023）：有序中空纳滤膜的水渗透率达到 105 L·m⁻²·h⁻¹·bar⁻¹，Na₂SO₄ 截留率为 99.4%，Cl⁻/SO₄²⁻ 选择性达到 130。Desalination（2025）：在 150 mg·L⁻¹ g-C₃N₄ 的最优条件下，反渗透膜水通量由 35.8 提升至 46.8 L·m⁻²·h⁻¹，硼去除率由 72.5% 提升至 90.5%，同时保持 99.75% 的 NaCl 截留率。</span></p><figure class="project-figure project-figure-research"><img src="gcn-synthesis-process.png" alt="Process diagram for preparing g-C₃N₄ from urea by thermal polymerization and alkaline treatment" loading="lazy" decoding="async"><figcaption data-zh="从尿素经热聚合和碱处理制备可分散的 g-C₃N₄ 纳米材料。" data-en="Preparation of dispersed g-C₃N₄ from urea by thermal polymerization and alkaline treatment.">从尿素经热聚合和碱处理制备可分散的 g-C₃N₄ 纳米材料。</figcaption></figure><p class="project-role"><strong data-zh="我的工作：" data-en="My role:">我的工作：</strong> <span data-zh="g-C₃N₄ 制备与分散、复合膜界面聚合、膜性能测试及离子传输分析。" data-en="g-C₃N₄ synthesis and dispersion, interfacial polymerization of composite membranes, membrane-performance testing, and ion-transport analysis.">g-C₃N₄ 制备与分散、复合膜界面聚合、膜性能测试及离子传输分析。</span></p><p class="project-methods"><strong data-zh="方法：" data-en="Methods:">方法：</strong> g-C₃N₄ synthesis · Interfacial polymerization · Cross-flow nanofiltration · Ion separation</p><div class="project-publication project-publications"><strong data-zh="相关论文：" data-en="Related publications:">相关论文：</strong><div class="project-publication-list"><div class="project-publication-row"><cite>Polyamide membranes with nanoscale ordered structures for fast permeation and highly selective ion-ion separation</cite><a href="https://www.nature.com/articles/s41467-023-36848-8" target="_blank" rel="noopener noreferrer">Nature Communications (2023) ↗</a></div><div class="project-publication-row"><cite>Enhanced boron rejection and permeability of thin-film nanocomposite membranes via g-C₃N₄-tuned diffusion and reaction</cite><a href="https://www.sciencedirect.com/science/article/abs/pii/S0011916425003777" target="_blank" rel="noopener noreferrer">Desalination (2025) ↗</a></div></div></div></article>
