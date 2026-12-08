@@ -184,7 +184,7 @@
       .about-grid{row-gap:10px}.about-grid h2{margin-top:8px;font-size:clamp(30px,2.6vw,36px)}
       .about-lead,.about-secondary{line-height:1.55}.about-secondary{margin-top:8px}.about-copy .profile-links{margin-top:8px}
       .about-grid>.citation-card{min-height:124px;padding-top:10px;padding-bottom:7px}.about-grid>.citation-card .citation-chart{min-height:90px}
-      .about-visual{padding-top:0!important}.about-portrait{inset:146px 0 0!important}
+      .about-visual{padding-top:0!important}.about-portrait{inset:146px 0 0}
       .pub-section,.alternate-section{padding-top:48px;padding-bottom:48px}.pub-title{margin-bottom:24px}.pub{padding-top:20px;padding-bottom:20px}
       .photography-section{padding-top:44px;padding-bottom:44px}.photo-head{margin-bottom:26px}.photo-grid{height:clamp(380px,calc(100svh - 275px),470px)}
       .research-section{padding-top:28px;padding-bottom:42px}.research-section .section-head{margin-bottom:8px}.research-section .section-head p{margin-top:8px}
@@ -265,6 +265,19 @@
       }
       #research .research-card-button p{line-height:1.45!important}
       #research .research-card-button .research-card-meta{padding-top:8px!important}
+    }
+
+    @media (min-width: 1201px) and (hover: hover) and (pointer: fine) {
+      .about-grid {
+        grid-template-columns: minmax(0, 1fr) clamp(330px, calc(100% - 704px), 488px);
+      }
+      .about-visual {
+        width: 100%;
+      }
+      .about-portrait {
+        inset: 64px clamp(0px, 12vw - 144px, 36px) 0 0;
+        width: auto;
+      }
     }
 
     .about-portrait {
@@ -973,12 +986,53 @@
     const portraitToggle = portrait.querySelector(".portrait-toggle");
     const portraitFront = portrait.querySelector(".portrait-front");
     const portraitReverse = portrait.querySelector(".portrait-reverse");
+    const portraitPhoto = portraitReverse.querySelector("img");
+    const portraitPlace = portraitReverse.querySelector(".portrait-place");
+    const portraitGallery = Array.from(document.querySelectorAll("#photography .photo"), figure => {
+      const image = figure.querySelector("img");
+      const caption = figure.querySelector("figcaption");
+      return {
+        src: image.src,
+        alt: image.alt,
+        en: caption.dataset.en || caption.textContent,
+        zh: caption.dataset.zh || caption.textContent
+      };
+    });
+    const portraitPreload = new Image();
+    portraitPreload.fetchPriority = "low";
+    let remainingPortraitPhotos = [];
+    let lastPortraitPhoto;
+    let nextPortraitPhoto;
+
+    function queuePortraitPhoto() {
+      const newRound = remainingPortraitPhotos.length === 0;
+      if (newRound) remainingPortraitPhotos = portraitGallery.slice();
+      const choices = newRound && remainingPortraitPhotos.length > 1
+        ? remainingPortraitPhotos.filter(photo => photo !== lastPortraitPhoto)
+        : remainingPortraitPhotos;
+      nextPortraitPhoto = choices[Math.floor(Math.random() * choices.length)];
+      if (nextPortraitPhoto) {
+        remainingPortraitPhotos = remainingPortraitPhotos.filter(photo => photo !== nextPortraitPhoto);
+        portraitPreload.src = nextPortraitPhoto.src;
+      }
+    }
+
     portraitToggle.addEventListener("click", () => {
       const photoVisible = portrait.classList.toggle("is-photo-visible");
+      if (photoVisible && nextPortraitPhoto) {
+        lastPortraitPhoto = nextPortraitPhoto;
+        portraitPhoto.src = lastPortraitPhoto.src;
+        portraitPhoto.alt = lastPortraitPhoto.alt;
+        portraitPlace.dataset.en = lastPortraitPhoto.en;
+        portraitPlace.dataset.zh = lastPortraitPhoto.zh;
+        portraitPlace.textContent = lastPortraitPhoto[lang];
+        queuePortraitPhoto();
+      }
       portraitToggle.setAttribute("aria-expanded", String(photoVisible));
       portraitFront.setAttribute("aria-hidden", String(photoVisible));
       portraitReverse.setAttribute("aria-hidden", String(!photoVisible));
     });
+    queuePortraitPhoto();
     portraitToggle.hidden = false;
 
     const headerNavLinks=[...document.querySelectorAll('.header nav a[href^="#"]')],navSections=headerNavLinks.map(link=>document.querySelector(link.getAttribute("href"))).filter(Boolean);
