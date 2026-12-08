@@ -265,6 +265,175 @@
       #research .research-card-button p{line-height:1.45!important}
       #research .research-card-button .research-card-meta{padding-top:8px!important}
     }
+
+    /* Phone and tablet layouts share natural heading wraps and visible card affordances. */
+    @media (max-width: 1200px), (max-width: 1366px) and (orientation: landscape) and (any-pointer: coarse) {
+      #top h1 {
+        text-wrap: balance;
+      }
+      #top h1 span {
+        display: inline;
+      }
+      #research .research-card-button h3 {
+        position: relative;
+        padding-inline-end: 1.15em;
+      }
+      #research .research-card-button h3::after {
+        content: "";
+        position: absolute;
+        inset-inline-end: .2em;
+        inset-block-start: .4em;
+        width: .38em;
+        height: .38em;
+        border: solid var(--navy2);
+        border-width: 1.5px 1.5px 0 0;
+        transform: rotate(45deg);
+      }
+    }
+
+    @media (max-width: 660px) {
+      #top {
+        padding-block: 32px 38px;
+      }
+      #top .kicker {
+        margin-bottom: 14px;
+      }
+      #top h1 {
+        font-size: clamp(30px, 8vw, 42px);
+      }
+      #top .intro {
+        margin-top: 18px;
+        line-height: 1.6;
+      }
+      #top .portrait {
+        width: min(100%, 280px);
+        margin-top: 24px;
+      }
+
+      #research {
+        padding-block: 40px;
+      }
+      #research .section-head {
+        margin-block: 12px 20px;
+      }
+      #research .research-card-button {
+        min-height: 0;
+        padding: 17px 18px;
+      }
+      #research .research-card-meta {
+        margin-top: 0;
+        padding-top: 14px;
+      }
+
+      #publications {
+        padding-block: 42px;
+      }
+      #publications .pub-title {
+        margin-top: 12px;
+        margin-bottom: 18px;
+      }
+      #papersPanel .pub {
+        grid-template-columns: max-content minmax(0, 1fr);
+        align-items: start;
+        gap: 4px 10px;
+        margin-inline: 0;
+        padding: 12px 0;
+      }
+      #papersPanel .pub > div:nth-child(2) {
+        display: contents;
+      }
+      #papersPanel .pub .year {
+        align-self: center;
+        padding-top: 0;
+      }
+      #papersPanel .pub .journal {
+        justify-self: start;
+      }
+      #papersPanel .pub :is(h3, .authors, .volume) {
+        grid-column: 1 / -1;
+        margin: 0;
+      }
+      #papersPanel .pub h3 {
+        margin-top: 3px;
+      }
+    }
+
+    @media (min-width: 661px) and (max-width: 1200px),
+           (min-width: 661px) and (max-width: 1366px) and (orientation: landscape) and (any-pointer: coarse) {
+      #top {
+        min-height: 0;
+        align-items: center;
+        grid-template-columns: minmax(0, 1.65fr) minmax(190px, .85fr);
+        gap: clamp(24px, 4vw, 50px);
+        padding-block: clamp(44px, 6vw, 72px);
+      }
+      #top h1 {
+        font-size: clamp(36px, 4.5vw, 55px);
+      }
+      #top .intro {
+        margin-top: 22px;
+      }
+      #top .portrait {
+        width: min(100%, 300px);
+        max-height: none;
+        justify-self: end;
+      }
+      #top .portrait img {
+        transform: none;
+      }
+
+      #research,
+      #publications {
+        min-height: 0;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        padding-block: 42px;
+      }
+      #research {
+        width: min(1040px, calc(100% - 48px));
+      }
+      #research .section-head {
+        margin-bottom: 22px;
+      }
+      #research .research {
+        display: grid !important;
+        width: 100% !important;
+        height: auto !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-template-rows: none !important;
+        grid-auto-rows: auto !important;
+        gap: 14px !important;
+      }
+      #research .research-spiral-bg {
+        display: none !important;
+      }
+      #research .research-card-button[data-research-panel] {
+        grid-area: auto !important;
+        min-height: 0 !important;
+        padding: clamp(16px, 2.2vw, 24px) !important;
+      }
+      #research .research-card-button[data-research-panel] h3 {
+        font-size: clamp(18px, 2.2vw, 21px) !important;
+        line-height: 1.3 !important;
+      }
+      #research .research-card-button[data-research-panel] .research-card-meta {
+        margin-top: auto !important;
+        padding-top: 14px !important;
+      }
+      #research .research-card-button[data-research-panel] .research-card-meta small {
+        font-size: 11px !important;
+      }
+
+      #publications .pub-title {
+        flex-wrap: wrap;
+        gap: 12px 20px;
+        margin-bottom: 20px;
+      }
+      #publications .pub {
+        margin-inline: 0;
+        padding: 12px 0;
+      }
+    }
   </style>
 </head>
 <body>
