@@ -664,27 +664,10 @@
     clip-path: polygon(0 0, 100% 0, 94% 70%, 51% 100%, 6% 70%);
     background: linear-gradient(90deg, #77c8f9c7, #9fe3ff12 36%, #a4e0ff18 64%, #d3f4ffba);
   }
-  #top.hero--flow figcaption { display: flex; justify-content: flex-end; }
-  #top.hero--flow button {
-    min-height: 44px;
-    padding: 3px 10px;
-    color: #c0d4ed;
-    background: transparent;
-    border: 0;
-    font: inherit;
-    font-size: 12px;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
     #top.hero--flow .flow-figure {
       width: min(100%, 660px);
       justify-self: end;
     }
-    #top.hero--flow button:focus-visible {
-      outline-color: #a5c8ee !important;
-      outline-offset: 2px !important;
-    }
-    #top.hero--flow button[hidden] { display: none; }
 
     html:has(.header[data-hero-theme]) { scrollbar-color: #576d85 #08121e; }
     .header[data-hero-theme] {
@@ -781,7 +764,6 @@
             <canvas data-fluid aria-hidden="true"></canvas>
             <canvas data-particles aria-hidden="true"></canvas>
           </div>
-          <figcaption><button type="button" data-motion hidden>Pause animation</button></figcaption>
         </figure>
       </div>
     </section>
@@ -1205,7 +1187,6 @@
   const stage = root.querySelector(".flow-stage");
   const fluid = root.querySelector("[data-fluid]");
   const flecks = root.querySelector("[data-particles]");
-  const motion = root.querySelector("[data-motion]");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const ink = flecks.getContext("2d");
   const gl = fluid.getContext("webgl", { alpha: true, antialias: false, premultipliedAlpha: false });
@@ -1425,7 +1406,6 @@
       warm: index % 12 === 0
     };
   });
-  let playing = !reduced.matches;
   let visible = true;
   let ticking = 0;
   let time = 0.23;
@@ -1759,7 +1739,7 @@
 
   function tick(now) {
     ticking = 0;
-    if (!playing || !visible || document.hidden) return;
+    if (reduced.matches || !visible || document.hidden) return;
     if (last === 0 || now - last >= 32) {
       time += last ? Math.min((now - last) / 1000, .08) : 0.02;
       last = now;
@@ -1774,26 +1754,18 @@
     if (ticking) cancelAnimationFrame(ticking);
     ticking = 0;
     last = 0;
-    if (playing && visible && !document.hidden) ticking = requestAnimationFrame(tick);
+    if (!reduced.matches && visible && !document.hidden) ticking = requestAnimationFrame(tick);
   }
 
-  function localizeMotion() {
+  function localizeStage() {
     const isChinese = document.documentElement.lang === "zh-CN";
-    motion.textContent = isChinese
-      ? (playing ? "暂停动效" : "播放动效")
-      : (playing ? "Pause animation" : "Play animation");
     stage.setAttribute("aria-label", isChinese
       ? "针尖垂直朝下的植入式电化学生物传感器示意图。半透明流体包覆带水凝胶涂层的针电极，光点沿线路板走线传到循环伏安曲线。"
       : "Animated schematic of a hydrogel-coated implantable electrochemical needle biosensor. The signal travels along a circuit to a cyclic voltammetry trace.");
   }
 
-  function updateControl() {
-    localizeMotion();
-    schedule();
-  }
-
   stage.addEventListener("pointermove", event => {
-    if (!playing || event.pointerType === "touch" || !flecks.width || !flecks.height) return;
+    if (reduced.matches || event.pointerType === "touch" || !flecks.width || !flecks.height) return;
     const frame = stage.getBoundingClientRect();
     const center = needlePoint(0.34);
     const horizontal = (event.clientX - frame.left) / frame.width - center[0] / flecks.width;
@@ -1804,8 +1776,7 @@
     targetY = Math.max(-1, Math.min(1, -vertical * 4.6)) * near;
   });
   stage.addEventListener("pointerleave", () => { targetX = targetY = 0; });
-  motion.addEventListener("click", () => { playing = !playing; updateControl(); });
-  reduced.addEventListener("change", event => { if (event.matches) playing = false; updateControl(); });
+  reduced.addEventListener("change", schedule);
   document.addEventListener("visibilitychange", schedule);
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }).observe(stage);
   new ResizeObserver(resize).observe(stage);
@@ -1827,15 +1798,15 @@
   window.addEventListener("scroll", scheduleHeaderTheme, { passive: true });
   window.addEventListener("resize", scheduleHeaderTheme);
   new ResizeObserver(scheduleHeaderTheme).observe(root);
-  new MutationObserver(localizeMotion).observe(document.documentElement, {
+  new MutationObserver(localizeStage).observe(document.documentElement, {
     attributes: true,
     attributeFilter: ["lang"]
   });
 
   resize();
   updateHeaderTheme();
-  motion.hidden = false;
-  updateControl();
+  localizeStage();
+  schedule();
 })();
   </script>
 </body>
