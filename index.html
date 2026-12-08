@@ -83,7 +83,7 @@
     @media(min-width:901px){.about-grid{grid-template-columns:minmax(0,1fr) 300px;gap:64px}.about-visual{width:min(300px,100%);padding-top:18px}}
     .about-grid>.citation-card{grid-column:1/-1;width:100%;height:auto;min-height:150px;margin-top:0;padding:14px 16px 10px;grid-template-columns:minmax(0,1fr) 260px;grid-template-areas:"header chart" "metrics chart" "source chart";grid-template-rows:auto auto auto;column-gap:24px}.about-grid>.citation-card .citation-card-header{align-self:start}.about-grid>.citation-card .citation-metrics{align-self:start;margin-top:8px}.about-grid>.citation-card .citation-chart{align-self:stretch;min-height:112px;margin-top:0}.about-grid>.citation-card .citation-source{align-self:end;margin-top:8px}.about-grid>.citation-card .citation-metrics span{font-size:var(--font-xs);letter-spacing:.02em}
     @media(min-width:901px){.about-grid{grid-template-columns:minmax(0,1fr) 320px;column-gap:64px;row-gap:18px}.about-visual{width:min(320px,100%);padding-top:40px}}
-    @media(min-width:901px){.about-grid{grid-template-columns:minmax(0,1fr) 330px;gap:44px;align-content:start;align-items:stretch}.about-copy{display:flex;flex-direction:column}.about-copy .profile-links{margin-top:12px}.about-visual{position:relative;width:330px;padding-top:0;align-self:stretch;overflow:hidden}.about-portrait{position:absolute;inset:179px 0 0;width:100%;height:auto;min-height:0;aspect-ratio:auto}.about-portrait img{object-fit:cover;object-position:center top}html[lang="zh-CN"] .about-grid h2{min-height:4em}html[lang="zh-CN"] .about-lead,html[lang="zh-CN"] .about-secondary{min-height:7em}}
+    @media(min-width:901px){.about-grid{grid-template-columns:minmax(0,1fr) 330px;gap:44px;align-content:start;align-items:stretch}.about-copy{display:flex;flex-direction:column}.about-copy .profile-links{margin-top:12px}.about-visual{position:relative;width:330px;padding-top:0;align-self:stretch;overflow:hidden}.about-portrait{position:absolute;inset:179px 0 0;width:100%;height:auto;min-height:0;aspect-ratio:auto}.about-portrait img{object-fit:cover;object-position:center top}}
     a:focus-visible,button:focus-visible,[role="button"]:focus-visible,.pub:focus-visible{outline:2px solid var(--navy)!important;outline-offset:3px!important}.pub{cursor:pointer}.photo img{transition:transform .35s ease,filter .35s ease}.photo figcaption{transition:background .25s ease}.photo:hover img{transform:scale(1.025);filter:saturate(1.04)}.photo:hover figcaption{background:rgba(255,255,255,.78)}
     .pub{margin-inline:-16px;padding-inline:16px;border-radius:4px;transition:background-color .2s ease,box-shadow .2s ease}.pub .go{transition:transform .2s ease,border-color .2s ease,background-color .2s ease}.pub:hover,.pub:focus-visible{background:#edf2f7;box-shadow:0 8px 22px rgba(16,42,76,.06)}.pub:hover .go,.pub:focus-visible .go{transform:translateX(3px);border-color:#aebccc;background:var(--white)}
     .skill{padding:24px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent}
@@ -265,6 +265,19 @@
       }
       #research .research-card-button p{line-height:1.45!important}
       #research .research-card-button .research-card-meta{padding-top:8px!important}
+    }
+
+    html[lang="zh-CN"] .about-grid h2 {
+      line-break: strict;
+      text-wrap: balance;
+    }
+    @media (max-width: 900px) {
+      html[lang="zh-CN"] .about-visual {
+        width: 100%;
+      }
+      html[lang="zh-CN"] .about-portrait {
+        margin-inline: auto;
+      }
     }
 
     @media (min-width: 1201px) and (hover: hover) and (pointer: fine) {
@@ -593,7 +606,16 @@
       font-weight: 620;
     }
     html[lang="zh-CN"] #top.hero--flow .flow-kicker { letter-spacing: .06em; }
-    html[lang="zh-CN"] #top.hero--flow h1 { max-width: 11em; letter-spacing: -.015em; line-height: 1.18; }
+    #top.hero--flow h1 span { display: inline; }
+    html[lang="zh-CN"] #top.hero--flow .flow-title-en,
+    html:not([lang="zh-CN"]) #top.hero--flow .flow-title-zh { display: none; }
+    html[lang="zh-CN"] #top.hero--flow h1 {
+      max-width: 11em;
+      letter-spacing: -.015em;
+      line-height: 1.18;
+      text-wrap: balance;
+    }
+    #top.hero--flow .flow-title-zh span { white-space: nowrap; }
     #top.hero--flow .flow-intro {
       margin: 25px 0 0;
       max-width: 34ch;
@@ -742,7 +764,7 @@
       <div class="flow-banner">
         <div class="flow-copy">
           <p class="flow-kicker" data-zh="生物材料与生物传感" data-en="Biomaterials &amp; Biosensing">Biomaterials &amp; Biosensing</p>
-          <h1 id="homeTitle" data-zh="面向长期生物传感的材料界面" data-en="Material interfaces for long-term biosensing.">Material interfaces for long-term biosensing.</h1>
+          <h1 id="homeTitle"><span class="flow-title-en" lang="en">Material interfaces for long-term biosensing.</span><span class="flow-title-zh" lang="zh-CN">面向长期<span>生物传感</span>的<span>材料界面</span></span></h1>
           <p class="flow-intro" data-zh="我研究水凝胶涂层如何提高植入式电化学生物传感器的稳定性。" data-en="I study how hydrogel coatings can improve the stability of implantable electrochemical biosensors.">I study how hydrogel coatings can improve the stability of implantable electrochemical biosensors.</p>
         </div>
         <figure class="flow-figure">
@@ -765,7 +787,7 @@
       <div class="about-grid">
         <div class="about-copy">
           <p class="about-greeting" data-zh="你好，我是莫锐" data-en="Hello, I’m Rui Mo">你好，我是莫锐</p>
-          <h2 data-zh="我用材料设计理解界面，&#10;让生物传感走向&#10;长期稳定。" data-en="I design material interfaces to make biosensing reliable over the long term.">我用材料设计理解界面，<br>让生物传感走向<br>长期稳定。</h2>
+          <h2 data-zh="我用材料设计理解界面，让生物传感走向长期稳定。" data-en="I design material interfaces to make biosensing reliable over the long term.">我用材料设计理解界面，让生物传感走向长期稳定。</h2>
           <p class="about-lead" data-zh="我正在慕尼黑工业大学攻读生物源资源技术硕士学位，目前在麻省理工学院与博德研究所开展硕士论文研究。我的研究以植入式电化学生物传感器为核心，重点关注水凝胶涂层如何调控分子传输、保护电极界面，并在生理相关条件下支持长期稳定传感。" data-en="I am an MSc student in Technology of Biogenic Resources at the Technical University of Munich, currently conducting my thesis research at MIT and the Broad Institute. My work centers on implantable electrochemical biosensors, with a particular focus on hydrogel coatings that regulate molecular transport, protect the electrode interface, and support stable long-term sensing under physiologically relevant conditions.">我正在慕尼黑工业大学攻读生物源资源技术硕士学位，目前在麻省理工学院与博德研究所开展硕士论文研究。我的研究以植入式电化学生物传感器为核心，重点关注水凝胶涂层如何调控分子传输、保护电极界面，并在生理相关条件下支持长期稳定传感。</p>
           <p class="about-secondary" data-zh="在转向生物传感研究之前，我主要开展聚酰胺纳滤膜和多孔纤维素材料研究。这些工作使我积累了界面聚合、水与离子传输以及多孔结构设计方面的经验，并为目前开展水凝胶涂层与传感界面研究奠定了基础。" data-en="Before moving into biosensing, I worked on polyamide nanofiltration membranes and porous cellulose materials. These projects gave me experience in interfacial polymerization, water and ion transport, and porous-structure design, which now informs my approach to hydrogel coatings and sensing interfaces.">在转向生物传感研究之前，我主要开展聚酰胺纳滤膜和多孔纤维素材料研究。这些工作使我积累了界面聚合、水与离子传输以及多孔结构设计方面的经验，并为目前开展水凝胶涂层与传感界面研究奠定了基础。</p>
           <nav class="profile-links" aria-label="Academic and social profiles"><a href="https://scholar.google.com/citations?user=wvKh4P8AAAAJ&amp;hl=zh-CN" target="_blank" rel="noreferrer" aria-label="Google Scholar"><span class="profile-mark" aria-hidden="true">G</span><span>Google Scholar</span></a><a href="https://orcid.org/0000-0002-1957-9679" target="_blank" rel="noreferrer" aria-label="ORCID"><span class="profile-mark profile-mark--orcid" aria-hidden="true">iD</span><span>ORCID</span></a><a href="https://www.linkedin.com/in/ruimoo" target="_blank" rel="noreferrer" aria-label="LinkedIn"><span class="profile-mark profile-mark--linkedin" aria-hidden="true">in</span><span>LinkedIn</span></a><a href="https://www.researchgate.net/profile/Rui-Mo-3" target="_blank" rel="noreferrer" aria-label="ResearchGate"><span class="profile-mark profile-mark--researchgate" aria-hidden="true">RG</span><span>ResearchGate</span></a></nav>
