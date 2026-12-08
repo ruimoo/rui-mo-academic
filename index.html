@@ -269,7 +269,11 @@
 
     html[lang="zh-CN"] .about-grid h2 {
       line-break: strict;
-      text-wrap: balance;
+    }
+    @media (max-width: 660px) {
+      html[lang="zh-CN"] .about-grid h2 {
+        font-size: clamp(22px, 7vw, 30px);
+      }
     }
     @media (max-width: 900px) {
       html[lang="zh-CN"] .about-visual {
@@ -787,7 +791,7 @@
       <div class="about-grid">
         <div class="about-copy">
           <p class="about-greeting" data-zh="你好，我是莫锐" data-en="Hello, I’m Rui Mo">你好，我是莫锐</p>
-          <h2 data-zh="我用材料设计理解界面，让生物传感走向长期稳定。" data-en="I design material interfaces to make biosensing reliable over the long term.">我用材料设计理解界面，让生物传感走向长期稳定。</h2>
+          <h2 data-zh="我用材料设计理解界面，&#10;让生物传感走向长期稳定。" data-en="I design material interfaces to make biosensing reliable over the long term.">我用材料设计理解界面，<br>让生物传感走向长期稳定。</h2>
           <p class="about-lead" data-zh="我正在慕尼黑工业大学攻读生物源资源技术硕士学位，目前在麻省理工学院与博德研究所开展硕士论文研究。我的研究以植入式电化学生物传感器为核心，重点关注水凝胶涂层如何调控分子传输、保护电极界面，并在生理相关条件下支持长期稳定传感。" data-en="I am an MSc student in Technology of Biogenic Resources at the Technical University of Munich, currently conducting my thesis research at MIT and the Broad Institute. My work centers on implantable electrochemical biosensors, with a particular focus on hydrogel coatings that regulate molecular transport, protect the electrode interface, and support stable long-term sensing under physiologically relevant conditions.">我正在慕尼黑工业大学攻读生物源资源技术硕士学位，目前在麻省理工学院与博德研究所开展硕士论文研究。我的研究以植入式电化学生物传感器为核心，重点关注水凝胶涂层如何调控分子传输、保护电极界面，并在生理相关条件下支持长期稳定传感。</p>
           <p class="about-secondary" data-zh="在转向生物传感研究之前，我主要开展聚酰胺纳滤膜和多孔纤维素材料研究。这些工作使我积累了界面聚合、水与离子传输以及多孔结构设计方面的经验，并为目前开展水凝胶涂层与传感界面研究奠定了基础。" data-en="Before moving into biosensing, I worked on polyamide nanofiltration membranes and porous cellulose materials. These projects gave me experience in interfacial polymerization, water and ion transport, and porous-structure design, which now informs my approach to hydrogel coatings and sensing interfaces.">在转向生物传感研究之前，我主要开展聚酰胺纳滤膜和多孔纤维素材料研究。这些工作使我积累了界面聚合、水与离子传输以及多孔结构设计方面的经验，并为目前开展水凝胶涂层与传感界面研究奠定了基础。</p>
           <nav class="profile-links" aria-label="Academic and social profiles"><a href="https://scholar.google.com/citations?user=wvKh4P8AAAAJ&amp;hl=zh-CN" target="_blank" rel="noreferrer" aria-label="Google Scholar"><span class="profile-mark" aria-hidden="true">G</span><span>Google Scholar</span></a><a href="https://orcid.org/0000-0002-1957-9679" target="_blank" rel="noreferrer" aria-label="ORCID"><span class="profile-mark profile-mark--orcid" aria-hidden="true">iD</span><span>ORCID</span></a><a href="https://www.linkedin.com/in/ruimoo" target="_blank" rel="noreferrer" aria-label="LinkedIn"><span class="profile-mark profile-mark--linkedin" aria-hidden="true">in</span><span>LinkedIn</span></a><a href="https://www.researchgate.net/profile/Rui-Mo-3" target="_blank" rel="noreferrer" aria-label="ResearchGate"><span class="profile-mark profile-mark--researchgate" aria-hidden="true">RG</span><span>ResearchGate</span></a></nav>
