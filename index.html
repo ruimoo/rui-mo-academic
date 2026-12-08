@@ -279,7 +279,7 @@
       <a href="#photography" data-zh="摄影" data-en="Photography">摄影</a>
     </nav>
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="siteNavigation"><span></span><span></span><span></span></button>
-    <button class="lang" type="button" aria-label="Switch language"><span id="zhLabel">中</span><span>/</span><b id="enLabel">EN</b></button>
+    <button class="lang" type="button" aria-label="Switch to Chinese"><span id="zhLabel">中</span><span>/</span><b id="enLabel">EN</b></button>
   </header>
 
   <main>
@@ -521,7 +521,12 @@
     selectOutput("papers");
     const researchDetail=document.getElementById("researchDetail"),researchClose=document.getElementById("researchDetailClose"),researchCards=[...document.querySelectorAll("[data-research-panel]")],researchPanels=[...document.querySelectorAll("[data-detail-panel]")],researchTitles=[...document.querySelectorAll("[data-detail-title]")];
     let researchPanel=null,lastResearchTrigger=null;
-    function setResearchPanel(panel){const closing=researchPanel===panel;researchPanel=closing?null:panel;researchCards.forEach(card=>{const active=card.dataset.researchPanel===researchPanel,label=card.querySelector(".research-card-action>span:first-child");card.classList.toggle("is-active",active);card.setAttribute("aria-expanded",String(active));card.querySelector(".research-card-arrow").textContent=active?"↑":"→";label.dataset.zh=active?"收起项目":"查看项目";label.dataset.en=active?"Hide projects":"View projects";label.textContent=label.dataset[lang]});researchDetail.hidden=!researchPanel;document.body.classList.toggle("research-modal-open",Boolean(researchPanel));researchPanels.forEach(el=>el.hidden=el.dataset.detailPanel!==researchPanel);researchTitles.forEach(el=>el.hidden=el.dataset.detailTitle!==researchPanel);if(researchPanel){requestAnimationFrame(()=>researchClose.focus())}else if(lastResearchTrigger){lastResearchTrigger.focus()}}
+    function setResearchPanel(panel){const closing=researchPanel===panel;researchPanel=closing?null:panel;researchCards.forEach(card=>{const active=card.dataset.researchPanel===researchPanel,label=card.querySelector(".research-card-action>span:first-child");card.classList.toggle("is-active",active);card.setAttribute("aria-expanded",String(active));card.querySelector(".research-card-arrow").textContent=active?"↑":"→";label.dataset.zh=active?"收起项目":"查看项目";label.dataset.en=active?"Hide projects":"View projects";label.textContent=label.dataset[lang]});researchDetail.hidden=!researchPanel;document.body.classList.toggle("research-modal-open",Boolean(researchPanel));researchPanels.forEach(el=>el.hidden=el.dataset.detailPanel!==researchPanel);researchTitles.forEach(el=>el.hidden=el.dataset.detailTitle!==researchPanel);if(researchPanel){
+        researchClose.focus();
+      }else if(lastResearchTrigger){
+        lastResearchTrigger.focus();
+      }
+    }
     researchCards.forEach(card=>card.addEventListener("click",()=>{lastResearchTrigger=card;setResearchPanel(card.dataset.researchPanel)}));
     researchClose.addEventListener("click",()=>setResearchPanel(researchPanel));
     researchDetail.addEventListener("click",event=>{if(event.target===researchDetail)setResearchPanel(researchPanel)});
