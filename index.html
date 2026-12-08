@@ -1069,20 +1069,80 @@
     function selectOutput(output){outputTabs.forEach(tab=>{const active=tab.dataset.outputTab===output;tab.setAttribute("aria-selected",String(active));tab.tabIndex=active?0:-1});outputPanels.forEach(panel=>panel.hidden=panel.dataset.outputPanel!==output)}
     outputTabs.forEach((tab,index)=>{tab.addEventListener("click",()=>selectOutput(tab.dataset.outputTab));tab.addEventListener("keydown",event=>{if(event.key!=="ArrowLeft"&&event.key!=="ArrowRight")return;event.preventDefault();const offset=event.key==="ArrowRight"?1:-1,next=outputTabs[(index+offset+outputTabs.length)%outputTabs.length];selectOutput(next.dataset.outputTab);next.focus()})});
     selectOutput("papers");
-    const researchDetail=document.getElementById("researchDetail"),researchClose=document.getElementById("researchDetailClose"),researchCards=[...document.querySelectorAll("[data-research-panel]")],researchPanels=[...document.querySelectorAll("[data-detail-panel]")],researchTitles=[...document.querySelectorAll("[data-detail-title]")];
-    let researchPanel=null,lastResearchTrigger=null;
-    function setResearchPanel(panel){const closing=researchPanel===panel;researchPanel=closing?null:panel;researchCards.forEach(card=>{const active=card.dataset.researchPanel===researchPanel,label=card.querySelector(".research-card-action>span:first-child");card.classList.toggle("is-active",active);card.setAttribute("aria-expanded",String(active));card.querySelector(".research-card-arrow").textContent=active?"↑":"→";label.dataset.zh=active?"收起项目":"查看项目";label.dataset.en=active?"Hide projects":"View projects";label.textContent=label.dataset[lang]});researchDetail.hidden=!researchPanel;document.body.classList.toggle("research-modal-open",Boolean(researchPanel));researchPanels.forEach(el=>el.hidden=el.dataset.detailPanel!==researchPanel);researchTitles.forEach(el=>el.hidden=el.dataset.detailTitle!==researchPanel);if(researchPanel){
-        researchClose.focus();
-      }else if(lastResearchTrigger){
-        lastResearchTrigger.focus();
+    const researchSection = document.getElementById("research");
+    const researchDetail = document.getElementById("researchDetail");
+    const researchDialog = researchDetail.querySelector(".research-detail-dialog");
+    const researchClose = document.getElementById("researchDetailClose");
+    const researchCards = [...researchSection.querySelectorAll("[data-research-panel]")];
+    const researchPanels = [...researchDetail.querySelectorAll("[data-detail-panel]")];
+    const researchTitles = [...researchDetail.querySelectorAll("[data-detail-title]")];
+    let researchPanel = null;
+    let lastResearchTrigger = null;
+
+    function researchHash(card) {
+      return `#research-${card.dataset.researchPanel}`;
+    }
+
+    function setResearchPanel(card) {
+      const panel = card?.dataset.researchPanel ?? null;
+      if (panel === researchPanel) return;
+      researchPanel = panel;
+
+      researchCards.forEach(trigger => {
+        const active = trigger === card;
+        const label = trigger.querySelector(".research-card-action > span:first-child");
+        trigger.classList.toggle("is-active", active);
+        trigger.setAttribute("aria-expanded", String(active));
+        trigger.querySelector(".research-card-arrow").textContent = active ? "↑" : "→";
+        label.dataset.zh = active ? "收起项目" : "查看项目";
+        label.dataset.en = active ? "Hide projects" : "View projects";
+        label.textContent = label.dataset[lang];
+      });
+      researchDetail.hidden = !card;
+      document.body.classList.toggle("research-modal-open", Boolean(card));
+      researchPanels.forEach(element => element.hidden = element.dataset.detailPanel !== panel);
+      researchTitles.forEach(element => element.hidden = element.dataset.detailTitle !== panel);
+
+      if (card) {
+        lastResearchTrigger = card;
+        researchDialog.scrollTop = 0;
+        researchClose.focus({ preventScroll: true });
+      } else {
+        lastResearchTrigger?.focus({ preventScroll: true });
+        lastResearchTrigger = null;
       }
     }
-    researchCards.forEach(card=>card.addEventListener("click",()=>{lastResearchTrigger=card;setResearchPanel(card.dataset.researchPanel)}));
-    researchClose.addEventListener("click",()=>setResearchPanel(researchPanel));
-    researchDetail.addEventListener("click",event=>{if(event.target===researchDetail)setResearchPanel(researchPanel)});
+
+    function syncResearchLocation() {
+      const card = researchCards.find(trigger => researchHash(trigger) === location.hash);
+      if (card && !researchPanel) researchSection.scrollIntoView({ behavior: "instant" });
+      setResearchPanel(card);
+    }
+
+    function closeResearchPanel() {
+      if (!researchPanel) return;
+      const openedOnPage = history.state?.researchPanelHash === location.hash;
+      if (!openedOnPage) history.replaceState(history.state, "", "#research");
+      setResearchPanel(null);
+      if (openedOnPage) history.back();
+    }
+
+    researchCards.forEach(card => card.addEventListener("click", () => {
+      const hash = researchHash(card);
+      history.pushState({ ...history.state, researchPanelHash: hash }, "", hash);
+      setResearchPanel(card);
+    }));
+    researchClose.addEventListener("click", closeResearchPanel);
+    researchDetail.addEventListener("click", event => {
+      if (event.target === researchDetail) closeResearchPanel();
+    });
+    window.addEventListener("popstate", syncResearchLocation);
+    window.addEventListener("hashchange", syncResearchLocation);
+    syncResearchLocation();
+
     document.addEventListener("keydown", event => {
       if (event.key === "Escape") {
-        if (researchPanel) setResearchPanel(researchPanel);
+        closeResearchPanel();
         closeMenu();
       }
       if (!researchPanel || event.key !== "Tab") return;
