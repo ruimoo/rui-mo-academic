@@ -4,9 +4,9 @@ Bilingual academic website for Rui Mo, focused on biomaterials, electrochemical 
 
 ## Live site
 
-Once GitHub Pages is enabled, the site will be available at:
+The live site is available at:
 
-<https://rui-moo.github.io/rui-mo-academic/>
+<https://www.morui.xyz/>
 
 ## Publishing
 
