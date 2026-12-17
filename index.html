@@ -142,8 +142,15 @@
       .research-card-button[data-research-panel="cellulose"] .research-card-meta small{display:none}
       .research-card-button[data-research-panel="cellulose"] .research-card-action{font-size:10px!important}
     }
+    .research-title-full { display: var(--research-title-full, inline); }
+    .research-title-compact { display: var(--research-title-compact, none); }
     @media(min-width:901px){
-      .research{height:660px;overflow:visible}
+      .research {
+        height: 660px;
+        overflow: visible;
+        --research-title-full: none;
+        --research-title-compact: inline;
+      }
       .research-spiral-bg{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
       .research-spiral-dates {
         position: absolute;
@@ -154,17 +161,40 @@
         list-style: none;
         pointer-events: none;
         color: var(--navy2);
-        font-size: clamp(12px, 1.05vw, 15px);
-        font-weight: 650;
-        line-height: 1.15;
+        font-size: clamp(11px, .9vw, 13px);
+        font-weight: 600;
+        line-height: 1;
         font-variant-numeric: tabular-nums;
         white-space: nowrap;
       }
-      .research-spiral-dates li { position: absolute; }
-      .research-spiral-date--2024 { left: 76%; top: 61.29%; transform: translate(9px, 9px); }
-      .research-spiral-date--2025 { left: 76%; top: 100%; transform: translate(-50%, 8px); }
-      .research-spiral-date--2026 { right: 12px; top: 61.29%; transform: translateY(calc(-100% - 6px)); }
-      .research-spiral-date--now { left: 0; top: 100%; transform: translate(calc(-100% - 10px), -50%); }
+      .research-spiral-dates li {
+        position: absolute;
+        inline-size: 0;
+        block-size: 0;
+      }
+      .research-spiral-dates li::before {
+        position: absolute;
+        display: block;
+        width: 7px;
+        height: 7px;
+        border: 1px solid var(--white);
+        border-radius: 50%;
+        background: currentColor;
+        transform: translate(-50%, -50%);
+        content: "";
+      }
+      .research-spiral-date-label { position: absolute; }
+      .research-spiral-date--2024 { left: 76%; top: 61.29%; }
+      .research-spiral-date--2024 .research-spiral-date-label { right: 9px; top: 9px; }
+      .research-spiral-date--2025 { left: 76%; top: 100%; }
+      .research-spiral-date--2026 { left: 100%; top: 61.29%; }
+      .research-spiral-date--2026 .research-spiral-date-label { right: 9px; bottom: 9px; }
+      .research-spiral-date--now { left: 0; top: 100%; }
+      .research-spiral-date--2025 .research-spiral-date-label,
+      .research-spiral-date--now .research-spiral-date-label {
+        top: 10px;
+        transform: translateX(-50%);
+      }
       .research-spiral-bg .region{stroke:rgba(255,255,255,.68);stroke-width:1.5;transition:fill .2s ease,filter .2s ease}
       .research-spiral-bg .region.spiral-inner{stroke:none}
       .research-spiral-bg .biosensing{fill:#b8cbd9}.research-spiral-bg .hydrogel{fill:#d0dde6}.research-spiral-bg .spiral-outer{fill:#e3ebf0}.research-spiral-bg .spiral-inner{fill:#f4f7f9}
@@ -196,7 +226,7 @@
       .research-card-button:hover,.research-card-button:focus-visible{background:transparent!important}
       .research-card-button[data-research-panel="biosensing"]{left:0!important;top:0!important;width:62%!important;height:100%!important;padding:220px 50px 30px 245px!important;clip-path:none!important}
       .research-card-button[data-research-panel="hydrogel"]{left:62%!important;top:0!important;width:38%!important;height:61.5%!important;padding:104px 70px 25px 35px!important;clip-path:none!important}
-      .research-card-button[data-research-panel="membranes"]{left:62%!important;top:61.5%!important;width:14%!important;height:38.5%!important;padding:55px 8px 10px 22px!important;clip-path:none!important}
+      .research-card-button[data-research-panel="membranes"]{left:62%!important;top:61.5%!important;width:14%!important;height:38.5%!important;padding:66px 10px 10px clamp(24px,2vw,34px)!important;clip-path:none!important}
       .research-card-button[data-research-panel="cellulose"]{left:76%!important;top:61.5%!important;width:24%!important;height:38.5%!important;padding:55px 18px 15px 28px!important;clip-path:none!important}
       .research-card-button[data-research-panel="biosensing"] h3{font-size:23px!important}
       .research-card-button[data-research-panel="hydrogel"] h3{font-size:21px!important}
@@ -222,7 +252,7 @@
       .research{height:clamp(520px,calc(100svh - 205px),610px)}
       .research-card-button[data-research-panel="biosensing"]{padding:clamp(165px,27vh,200px) 44px 24px clamp(190px,17vw,225px)!important}
       .research-card-button[data-research-panel="hydrogel"]{padding:clamp(70px,12vh,92px) 54px 20px 30px!important}
-      .research-card-button[data-research-panel="membranes"]{padding:clamp(38px,7vh,48px) 7px 9px 18px!important}
+      .research-card-button[data-research-panel="membranes"]{padding:clamp(53px,7vh,60px) 10px 9px clamp(24px,2vw,32px)!important}
       .research-card-button[data-research-panel="cellulose"]{padding:clamp(38px,7vh,48px) 16px 12px 24px!important}
     }
     @media(min-width:901px) and (max-width:1200px) and (max-height:850px){
@@ -242,6 +272,10 @@
       .research-section .section-head{margin-bottom:22px}
       .research{width:100%!important;height:auto!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:auto!important;gap:14px!important;overflow:visible!important}
       .research-spiral-bg,.research-spiral-dates{display:none!important}
+      .research {
+        --research-title-full: inline;
+        --research-title-compact: none;
+      }
       .research-card-button,.research-card-button[data-research-panel]{position:relative!important;inset:auto!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;min-height:220px!important;padding:24px!important;display:flex!important;overflow:hidden!important;border:1px solid var(--line)!important;border-top:3px solid var(--navy)!important;border-radius:4px!important;background:var(--white)!important;clip-path:none!important;filter:none!important;box-shadow:none!important}
       .research-card-button:after{content:none!important}
       .research-card-button:hover,.research-card-button:focus-visible{background:var(--research-card-hover,#f7fafc)!important;box-shadow:0 9px 22px rgba(16,42,76,.07)!important;transform:translateY(-2px)!important}
@@ -573,6 +607,10 @@
       }
       #research :is(.research-spiral-bg, .research-spiral-dates) {
         display: none !important;
+      }
+      #research .research {
+        --research-title-full: inline;
+        --research-title-compact: none;
       }
       #research .research-card-button[data-research-panel] {
         grid-area: auto !important;
@@ -986,14 +1024,14 @@
             <path class="spiral-line" d="M0 620 A620 620 0 0 1 620 0 A380 380 0 0 1 1000 380 A240 240 0 0 1 760 620 A140 140 0 0 1 620 480 A86 86 0 0 1 669.65 402.06 C688 393.50 734 380 760 380"/>
           </svg>
           <ol class="research-spiral-dates" role="list">
-            <li class="research-spiral-date--2024"><time datetime="2024">2024</time></li>
-            <li class="research-spiral-date--2025"><time datetime="2025">2025</time></li>
-            <li class="research-spiral-date--2026"><time datetime="2026">2026</time></li>
-            <li class="research-spiral-date--now" data-zh="现在" data-en="Now">现在</li>
+            <li class="research-spiral-date--2024"><time class="research-spiral-date-label" datetime="2024">2024</time></li>
+            <li class="research-spiral-date--2025"><time class="research-spiral-date-label" datetime="2025">2025</time></li>
+            <li class="research-spiral-date--2026"><time class="research-spiral-date-label" datetime="2026">2026</time></li>
+            <li class="research-spiral-date--now"><span class="research-spiral-date-label" data-zh="现在" data-en="Now">现在</span></li>
           </ol>
           <button class="card research-card-button" type="button" data-research-panel="biosensing" aria-expanded="false" aria-controls="researchDetail"><div class="research-card-main"><h3 data-zh="植入式电化学生物传感" data-en="Implantable Electrochemical Biosensing">植入式电化学生物传感</h3><p data-zh="研究植入式金电极的传感响应与长期稳定性，面向生理环境中的连续生物标志物监测。" data-en="Studying sensing responses and long-term stability of implantable gold electrodes for continuous biomarker monitoring in physiological environments.">研究植入式金电极的传感响应与长期稳定性，面向生理环境中的连续生物标志物监测。</p></div><div class="research-card-meta"><small>Gold electrodes · CV · EIS · Aptamers</small><span class="research-card-action"><span data-zh="查看项目" data-en="View projects">查看项目</span><span class="research-card-arrow" aria-hidden="true">→</span></span></div></button>
           <button class="card research-card-button" type="button" data-research-panel="hydrogel" aria-expanded="false" aria-controls="researchDetail"><div class="research-card-main"><h3 data-zh="功能水凝胶与生物界面" data-en="Functional Hydrogels &amp; Biointerfaces">功能水凝胶与生物界面</h3><p data-zh="调控保护涂层的组成、厚度与界面黏附，平衡分子扩散、抗污染能力和传感响应。" data-en="Tuning protective-coating composition, thickness, and adhesion to balance molecular diffusion, biofouling resistance, and sensing response.">调控保护涂层的组成、厚度与界面黏附，平衡分子扩散、抗污染能力和传感响应。</p></div><div class="research-card-meta"><small>Hydrogels · Diffusion · Biofouling</small><span class="research-card-action"><span data-zh="查看项目" data-en="View projects">查看项目</span><span class="research-card-arrow" aria-hidden="true">→</span></span></div></button>
-          <button class="card research-card-button" type="button" data-research-panel="membranes" aria-expanded="false" aria-controls="researchDetail"><div class="research-card-main"><h3 data-zh="纳米材料调控的聚酰胺纳滤膜" data-en="Nanomaterial-Regulated Polyamide Nanofiltration Membranes">纳米材料调控的聚酰胺纳滤膜</h3><p data-zh="通过 g-C₃N₄ 与功能化 MoS₂ 调控界面聚合、膜层结构及水和离子传输。" data-en="Using g-C₃N₄ and functionalized MoS₂ to regulate interfacial polymerization, membrane structure, and water-ion transport.">通过 g-C₃N₄ 与功能化 MoS₂ 调控界面聚合、膜层结构及水和离子传输。</p></div><div class="research-card-meta"><small>g-C₃N₄ · MoS₂ · Interfacial polymerization</small><span class="research-card-action"><span data-zh="查看项目" data-en="View projects">查看项目</span><span class="research-card-arrow" aria-hidden="true">→</span></span></div></button>
+          <button class="card research-card-button" type="button" data-research-panel="membranes" aria-expanded="false" aria-controls="researchDetail"><div class="research-card-main"><h3><span class="research-title-full" data-zh="纳米材料调控的聚酰胺纳滤膜" data-en="Nanomaterial-Regulated Polyamide Nanofiltration Membranes">纳米材料调控的聚酰胺纳滤膜</span><span class="research-title-compact" data-zh="聚酰胺纳滤膜" data-en="Nanofiltration Membranes">聚酰胺纳滤膜</span></h3><p data-zh="通过 g-C₃N₄ 与功能化 MoS₂ 调控界面聚合、膜层结构及水和离子传输。" data-en="Using g-C₃N₄ and functionalized MoS₂ to regulate interfacial polymerization, membrane structure, and water-ion transport.">通过 g-C₃N₄ 与功能化 MoS₂ 调控界面聚合、膜层结构及水和离子传输。</p></div><div class="research-card-meta"><small>g-C₃N₄ · MoS₂ · Interfacial polymerization</small><span class="research-card-action"><span data-zh="查看项目" data-en="View projects">查看项目</span><span class="research-card-arrow" aria-hidden="true">→</span></span></div></button>
           <button class="card research-card-button" type="button" data-research-panel="cellulose" aria-expanded="false" aria-controls="researchDetail"><div class="research-card-main"><h3 data-zh="多孔纤维素泡沫" data-en="Porous Cellulose Foams">多孔纤维素泡沫</h3><p data-zh="通过调控配方、凝胶化与干燥过程开发轻质纤维素多孔材料，以调节孔结构、尺寸稳定性和功能性能。" data-en="Developing lightweight cellulose porous materials by controlling formulation, gelation, and drying processes to tune pore structure, dimensional stability, and functional performance.">通过调控配方、凝胶化与干燥过程开发轻质纤维素多孔材料，以调节孔结构、尺寸稳定性和功能性能。</p></div><div class="research-card-meta"><small>Cellulose · Internal gelation · Porous materials</small><span class="research-card-action"><span data-zh="查看项目" data-en="View projects">查看项目</span><span class="research-card-arrow" aria-hidden="true">→</span></span></div></button>
         </div>
         <div class="research-detail" id="researchDetail" hidden>
