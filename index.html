@@ -146,6 +146,7 @@
       .research{height:660px;overflow:visible}
       .research-spiral-bg{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
       .research-spiral-bg .region{stroke:rgba(255,255,255,.68);stroke-width:1.5;transition:fill .2s ease,filter .2s ease}
+      .research-spiral-bg .region.cellulose{stroke:none}
       .research-spiral-bg .biosensing{fill:#b8cbd9}.research-spiral-bg .hydrogel{fill:#d0dde6}.research-spiral-bg .membranes{fill:#e3ebf0}.research-spiral-bg .cellulose{fill:#f4f7f9}
       .research-spiral-bg .spiral-line{fill:none;stroke:#002050;stroke-width:1.5;vector-effect:non-scaling-stroke}
       .research:has(.research-card-button[data-research-panel="biosensing"]:is(:hover,:focus-visible)) .research-spiral-bg .biosensing,
@@ -844,7 +845,7 @@
     html[data-theme="dark"] .project-figure img { background: #fff; }
 
     html[data-theme="dark"] #research .research-card-meta small { color: #c1d4e9; }
-    html[data-theme="dark"] .research-spiral-bg .region { stroke: #53748d; }
+    html[data-theme="dark"] .research-spiral-bg .region:not(.cellulose) { stroke: #39576f; }
     html[data-theme="dark"] .research-spiral-bg .biosensing { fill: #253e55; }
     html[data-theme="dark"] .research-spiral-bg .hydrogel { fill: #1d3246; }
     html[data-theme="dark"] .research-spiral-bg .membranes { fill: #192c3e; }
@@ -961,7 +962,7 @@
             <path class="region biosensing" d="M0 620 A620 620 0 0 1 620 0 L620 620 Z"/>
             <path class="region hydrogel" d="M620 0 A380 380 0 0 1 1000 380 L620 380 Z"/>
             <path class="region membranes" d="M1000 380 A240 240 0 0 1 760 620 L760 380 Z"/>
-            <path class="region cellulose" d="M760 620 L620 620 L620 380 A140 140 0 0 1 760 520 Z"/>
+            <path class="region cellulose" d="M706 394 C723 394 738 380 752 380 H760 V620 A140 140 0 0 1 620 480 A86 86 0 0 1 706 394 Z"/>
             <path class="spiral-line" d="M0 620 A620 620 0 0 1 620 0 A380 380 0 0 1 1000 380 A240 240 0 0 1 760 620 A140 140 0 0 1 620 480 A86 86 0 0 1 706 394"/>
           </svg>
           <button class="card research-card-button" type="button" data-research-panel="biosensing" aria-expanded="false" aria-controls="researchDetail"><div class="research-card-main"><h3 data-zh="植入式电化学生物传感" data-en="Implantable Electrochemical Biosensing">植入式电化学生物传感</h3><p data-zh="研究植入式金电极的传感响应与长期稳定性，面向生理环境中的连续生物标志物监测。" data-en="Studying sensing responses and long-term stability of implantable gold electrodes for continuous biomarker monitoring in physiological environments.">研究植入式金电极的传感响应与长期稳定性，面向生理环境中的连续生物标志物监测。</p></div><div class="research-card-meta"><small>Gold electrodes · CV · EIS · Aptamers</small><span class="research-card-action"><span data-zh="查看项目" data-en="View projects">查看项目</span><span class="research-card-arrow" aria-hidden="true">→</span></span></div></button>
