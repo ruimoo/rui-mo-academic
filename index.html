@@ -3,6 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    const siteThemeKey = "rui-mo-site-theme";
+    try {
+      if (localStorage.getItem(siteThemeKey) === "dark") {
+        document.documentElement.dataset.theme = "dark";
+      }
+    } catch {
+      // Keep the default theme when storage is unavailable.
+    }
+  </script>
   <title>Rui Mo 莫锐 | Biomaterials & Biosensor Researcher</title>
   <meta name="description" content="Rui Mo's bilingual academic website - electrochemical biosensors, functional hydrogel coatings, bio-interfaces, nanoscale molecular transport, and sustainable materials.">
   <link rel="canonical" href="https://www.morui.xyz/">
@@ -213,7 +223,7 @@
       .research-spiral-bg{display:none!important}
       .research-card-button,.research-card-button[data-research-panel]{position:relative!important;inset:auto!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;min-height:220px!important;padding:24px!important;display:flex!important;overflow:hidden!important;border:1px solid var(--line)!important;border-top:3px solid var(--navy)!important;border-radius:4px!important;background:var(--white)!important;clip-path:none!important;filter:none!important;box-shadow:none!important}
       .research-card-button:after{content:none!important}
-      .research-card-button:hover,.research-card-button:focus-visible{background:#f7fafc!important;box-shadow:0 9px 22px rgba(16,42,76,.07)!important;transform:translateY(-2px)!important}
+      .research-card-button:hover,.research-card-button:focus-visible{background:var(--research-card-hover,#f7fafc)!important;box-shadow:0 9px 22px rgba(16,42,76,.07)!important;transform:translateY(-2px)!important}
       .research-card-button .research-card-main,.research-card-button .research-card-meta,.research-card-button[data-research-panel="hydrogel"] .research-card-main,.research-card-button[data-research-panel="hydrogel"] .research-card-meta{position:relative!important;display:block!important;max-width:none!important;margin:0!important;padding:0!important}
       .research-card-button h3,.research-card-button[data-research-panel="biosensing"] h3,.research-card-button[data-research-panel="hydrogel"] h3,.research-card-button[data-research-panel="membranes"] h3,.research-card-button[data-research-panel="cellulose"] h3{font-size:21px!important;line-height:1.3!important}
       .research-card-button p,.research-card-button[data-research-panel="membranes"] p,.research-card-button[data-research-panel="cellulose"] p{display:block!important;margin-top:10px!important;font-size:15px!important;line-height:1.6!important;-webkit-line-clamp:unset!important;overflow:visible!important}
@@ -730,6 +740,116 @@
       #top.hero--flow .flow-figure { width: min(100%, 440px); margin: 4px auto 0; }
     }
   </style>
+  <style id="site-theme-styles">
+    .header-controls {
+      display: flex;
+      align-items: center;
+      justify-self: end;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .theme-toggle {
+      display: grid;
+      place-items: center;
+      flex: 0 0 36px;
+      width: 36px;
+      min-height: 36px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--white);
+      color: var(--navy);
+      font: 20px/1 system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .theme-toggle[hidden], .theme-icon-sun,
+    .theme-toggle[aria-pressed="true"] .theme-icon-moon { display: none; }
+    .theme-toggle[aria-pressed="true"] .theme-icon-sun { display: block; }
+    .theme-toggle:hover { border-color: var(--navy2); }
+    .lang :is(#zhLabel, #enLabel) { color: var(--language-inactive, #98a3b2); }
+    html[lang="en"] .lang #enLabel,
+    html[lang="zh-CN"] .lang #zhLabel { color: var(--navy); }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --navy: #e1edfa;
+      --navy2: #b4d5f5;
+      --text: #d9e5f3;
+      --muted: #b1c2d6;
+      --paper: #111f2d;
+      --line: #364b60;
+      --white: #182a3c;
+      --dark-canvas: #0b1520;
+      --dark-header: #08121e;
+      --dark-control: #0d1d2d;
+      --dark-control-border: #40566e;
+      --dark-foreground-strong: #f4f8ff;
+      --language-inactive: #a0b4cb;
+      --research-card-hover: #22394f;
+      scrollbar-color: #576d85 var(--dark-header);
+    }
+    html[data-theme="dark"] body { background: var(--dark-canvas); }
+    html[data-theme="dark"] .about-section { background: #101d2b; }
+    html[data-theme="dark"] .header {
+      background: var(--dark-header);
+      border-bottom-color: var(--line);
+      box-shadow: 50vw 0 0 var(--dark-header), -50vw 0 0 var(--dark-header);
+    }
+    html[data-theme="dark"] .header .brand-logo {
+      padding: 4px 5px;
+      border-radius: 5px;
+      background: #eff6fd;
+    }
+    .header[data-hero-theme] .theme-toggle,
+    html[data-theme="dark"] .header :is(.theme-toggle, .lang, .menu-toggle) {
+      color: #d8eaff;
+      border-color: #40566e;
+      background: #0d1d2d;
+    }
+    .header[data-hero-theme] .theme-toggle:hover,
+    html[data-theme="dark"] .header .theme-toggle:hover { border-color: #9fbad6; }
+
+    html[data-theme="dark"] :is(.citation-eyebrow, .citation-source, .citation-year-label, .citation-metrics span, .about-facts dt,
+      .research-detail-head > div > span, .project-number, .project-figure figcaption, .item .item-supervisors,
+      .research-project .project-publication) { color: var(--muted); }
+    html[data-theme="dark"] .item time { color: var(--navy2); }
+    html[data-theme="dark"] .citation-bar-track { background: #2a3e52; }
+    html[data-theme="dark"] .citation-bar-track i { background: #93bde6; }
+    html[data-theme="dark"] :is(.research-project, .journal) { border-color: var(--line); }
+    html[data-theme="dark"] .journal { background: #20364a; }
+    html[data-theme="dark"] .pub:is(:hover, :focus-visible) { background: #1c3043; }
+    html[data-theme="dark"] .research-detail { background: rgba(3, 9, 16, .78); }
+    html[data-theme="dark"] .project-figure img { background: #fff; }
+
+    html[data-theme="dark"] #research .research-card-meta small { color: #c1d4e9; }
+    html[data-theme="dark"] .research-spiral-bg .region { stroke: #53748d; }
+    html[data-theme="dark"] .research-spiral-bg .biosensing { fill: #253e55; }
+    html[data-theme="dark"] .research-spiral-bg .hydrogel { fill: #1d3246; }
+    html[data-theme="dark"] .research-spiral-bg .membranes { fill: #192c3e; }
+    html[data-theme="dark"] .research-spiral-bg .cellulose { fill: #142536; }
+    html[data-theme="dark"] .research-spiral-bg .spiral-line { stroke: #98b6d4; }
+
+    html[data-theme="dark"] .photo figcaption { background: rgba(11, 21, 32, .92); }
+    html[data-theme="dark"] .photo:hover figcaption { background: rgba(20, 36, 53, .96); }
+    html[data-theme="dark"] :is(.portrait-place, .portrait-toggle-icon) { color: var(--dark-foreground-strong); }
+    html[data-theme="dark"] .portrait-toggle:focus-visible { outline-color: var(--dark-foreground-strong); }
+    html[data-theme="dark"] .portrait-toggle:is(:hover, :focus-visible) .portrait-toggle-icon { background: #102a4c; }
+    html[data-theme="dark"] .profile-mark { color: #fff; }
+    html[data-theme="dark"] .profile-mark:not([class*="profile-mark--"]) { background: #102a4c; }
+    html[data-theme="dark"] .primary { color: #0b1520; }
+    html[data-theme="dark"] footer { background: var(--dark-header); }
+
+    @media (max-width: 900px) {
+      html[data-theme="dark"] .header nav {
+        background: var(--dark-control);
+        border-color: var(--dark-control-border);
+      }
+    }
+    @media (max-width: 360px) {
+      .header-controls { gap: 5px; }
+      .theme-toggle { flex-basis: 34px; width: 34px; }
+    }
+  </style>
 </head>
 <body>
   <header class="header">
@@ -743,7 +863,13 @@
       <a href="#photography" data-zh="摄影" data-en="Photography">摄影</a>
     </nav>
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="siteNavigation"><span></span><span></span><span></span></button>
-    <button class="lang" type="button" aria-label="Switch to Chinese"><span id="zhLabel">中</span><span>/</span><b id="enLabel">EN</b></button>
+    <div class="header-controls">
+      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode" hidden>
+        <span class="theme-icon-moon" aria-hidden="true">☾</span>
+        <span class="theme-icon-sun" aria-hidden="true">☀︎</span>
+      </button>
+      <button class="lang" type="button" aria-label="Switch to Chinese"><span id="zhLabel">中</span><span>/</span><b id="enLabel">EN</b></button>
+    </div>
   </header>
 
   <main>
@@ -967,6 +1093,31 @@
       // The language switch still works when browser storage is unavailable.
     }
 
+    const themeControl = document.querySelector(".theme-toggle");
+    const pageRoot = document.documentElement;
+
+    function syncThemeControl() {
+      const dark = pageRoot.dataset.theme === "dark";
+      themeControl.setAttribute("aria-pressed", String(dark));
+      themeControl.setAttribute("aria-label", lang === "zh" ? "深色模式" : "Dark mode");
+      themeControl.title = lang === "zh"
+        ? (dark ? "切换到浅色模式" : "切换到深色模式")
+        : (dark ? "Switch to light mode" : "Switch to dark mode");
+    }
+
+    themeControl.addEventListener("click", () => {
+      const dark = pageRoot.dataset.theme !== "dark";
+      if (dark) pageRoot.dataset.theme = "dark";
+      else delete pageRoot.dataset.theme;
+      syncThemeControl();
+      try {
+        localStorage.setItem(siteThemeKey, dark ? "dark" : "light");
+      } catch {
+        // The choice still applies until the page is reloaded.
+      }
+    });
+    themeControl.hidden = false;
+
     function applyLanguage() {
       const isChinese = lang === "zh";
       document.documentElement.lang = isChinese ? "zh-CN" : "en";
@@ -975,9 +1126,8 @@
       patentLinks.forEach(link => link.href = `https://patents.google.com/patent/${link.dataset.patentId}/${lang}`);
       button.setAttribute("aria-label", isChinese ? "切换到英文" : "Switch to Chinese");
       zhLabel.style.fontWeight = isChinese ? "700" : "400";
-      zhLabel.style.color = isChinese ? "#102a4c" : "#98a3b2";
       enLabel.style.fontWeight = isChinese ? "400" : "700";
-      enLabel.style.color = isChinese ? "#98a3b2" : "#102a4c";
+      syncThemeControl();
     }
 
     applyLanguage();
