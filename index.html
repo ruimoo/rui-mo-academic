@@ -99,145 +99,12 @@
     .skill{padding:24px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent}
     .research-detail-dialog{border-radius:4px}.research-project{padding:26px;border-color:#e3e9f0;border-radius:4px}
     .research-card-button[data-research-panel="biosensing"]{order:1}.research-card-button[data-research-panel="hydrogel"]{order:2}.research-card-button[data-research-panel="membranes"]{order:3}.research-card-button[data-research-panel="cellulose"]{order:4}
-    @media(min-width:901px){.research-section{width:min(1280px,calc(100% - 48px));min-height:100vh;min-height:100svh;padding-top:52px;padding-bottom:52px;grid-template-columns:110px minmax(0,1fr);gap:48px}.research{grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);grid-template-rows:275px 60px 170px;grid-auto-rows:auto}.research-card-button{position:relative;min-height:0}.research-card-button:before{position:absolute;top:17px;left:24px;color:var(--navy);font-size:27px;line-height:1;font-weight:500;letter-spacing:-.04em}.research-card-button .research-card-main{padding-top:34px}.research-card-button[data-research-panel="biosensing"]{grid-column:1;grid-row:1/3;padding:28px;background:#edf3f8;border-top:3px solid var(--navy)}.research-card-button[data-research-panel="biosensing"]:before{content:"01";top:22px;left:28px;font-size:44px}.research-card-button[data-research-panel="biosensing"] .research-card-main{padding-top:57px}.research-card-button[data-research-panel="biosensing"] h3{font-size:clamp(24px,2vw,29px)}.research-card-button[data-research-panel="biosensing"] p{max-width:650px}.research-card-button[data-research-panel="hydrogel"]{grid-column:2;grid-row:1;padding:22px;border-top:3px solid var(--navy)}.research-card-button[data-research-panel="hydrogel"]:before{content:"02"}.research-card-button[data-research-panel="membranes"]{grid-column:2;grid-row:2/4;padding:22px}.research-card-button[data-research-panel="membranes"]:before{content:"03"}.research-card-button[data-research-panel="cellulose"]{grid-column:1;grid-row:3;padding:16px 20px}.research-card-button[data-research-panel="cellulose"]:before{content:"04";top:15px;left:20px;font-size:25px}.research-card-button[data-research-panel="cellulose"] .research-card-main{display:grid;grid-template-columns:minmax(185px,.8fr) minmax(0,1.2fr);align-items:start;gap:22px;margin-left:52px;padding-top:0}.research-card-button[data-research-panel="cellulose"] .research-card-main h3{font-size:18px;line-height:1.3}.research-card-button[data-research-panel="cellulose"] .research-card-main p{margin-top:0;font-size:14px;line-height:1.55}.research-card-button[data-research-panel="cellulose"] .research-card-meta{position:absolute;right:20px;bottom:14px;left:72px;margin:0;padding:0}}
     @media(max-width:900px){.research-card-button{grid-column:auto!important;grid-row:auto!important}.research-card-button:before{content:none!important}.research-card-button .research-card-main{padding-top:0}.research-card-button[data-research-panel="biosensing"]{background:var(--white);border-top:1px solid var(--line)}}
-    @media(min-width:901px){.research{grid-template-columns:minmax(0,1.25fr) minmax(390px,1fr);grid-template-rows:290px 60px 180px}.research-card-button:before{content:none!important}.research-card-button .research-card-main,.research-card-button[data-research-panel="biosensing"] .research-card-main{padding-top:0}.research-card-button[data-research-panel="cellulose"] .research-card-main{display:block;margin-left:0}.research-card-button[data-research-panel="cellulose"] .research-card-main h3{font-size:var(--font-xl);line-height:1.35}.research-card-button[data-research-panel="cellulose"] .research-card-main p{margin-top:10px;font-size:var(--font-base);line-height:var(--line-body)}.research-card-button .research-card-meta{gap:20px}.research-card-button .research-card-meta small{overflow:visible;font-size:12px;letter-spacing:.05em;white-space:nowrap}.research-card-button[data-research-panel="cellulose"] .research-card-meta{left:20px}}
     @media(max-width:660px){.about-copy .citation-card{grid-template-columns:1fr;grid-template-areas:"header" "metrics" "chart" "source";grid-template-rows:auto auto minmax(100px,1fr) auto;row-gap:0}.about-copy .citation-metrics{margin-top:12px}.about-copy .citation-chart{margin-top:15px}}
     @media(max-width:660px){.about-grid>.citation-card{grid-template-columns:1fr;grid-template-areas:"header" "metrics" "chart" "source";grid-template-rows:auto auto minmax(100px,1fr) auto;row-gap:0}.about-grid>.citation-card .citation-metrics{margin-top:12px}.about-grid>.citation-card .citation-chart{margin-top:15px}}
     @media(max-width:660px){.pub{margin-inline:-8px;padding-inline:8px}.skill{padding:21px 0}.research-project{padding:21px}}
     @media(max-width:660px){.foot div{display:flex;grid-column:1/-1;grid-row:2}}
     @media(min-width:901px){#experience{grid-template-columns:200px minmax(0,1fr);gap:25px}#experience>.label{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:13px;white-space:normal;line-height:1.55}#experience>.label b{margin-right:0}}
-    @media(min-width:901px){
-      .research-section{width:min(var(--content-max),calc(100% - 48px));grid-template-columns:110px minmax(0,1fr);gap:48px;min-height:auto;padding-top:44px;padding-bottom:72px}
-      .research-section .section-head{margin-bottom:12px}
-      .research{position:relative;display:block;width:min(1280px,calc(100vw - max(24px,calc((100vw - var(--content-max))/2)) - 182px));height:650px;overflow:hidden;background:transparent;isolation:isolate}
-      .research-card-button{position:absolute!important;width:auto!important;height:auto!important;margin:0!important;min-height:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;filter:none;overflow:visible!important;transition:filter .2s ease!important}
-      .research-card-button:after{content:"";position:absolute;inset:0;z-index:0;background:#edf3f8;filter:drop-shadow(0 0 1.2px #4b7fb7);pointer-events:none}
-      .research-card-button .research-card-main,.research-card-button .research-card-meta{position:relative;z-index:1}
-      .research-card-button:hover,.research-card-button:focus-visible{transform:none!important;filter:drop-shadow(0 8px 16px rgba(22,55,91,.11));outline:none!important}
-      .research-card-button.is-active{transform:none!important;filter:drop-shadow(0 0 2px #174f89)}
-      .research-card-button[data-research-panel="biosensing"]{inset:0 38.2% 0 0!important;padding:330px 48px 35px 270px!important}
-      .research-card-button[data-research-panel="biosensing"]:after{background:#d5e6f3;clip-path:ellipse(100% 100% at 100% 100%)}
-      .research-card-button[data-research-panel="hydrogel"]{inset:0 0 38.2% 61.8%!important;padding:126px 34px 28px 54px!important}
-      .research-card-button[data-research-panel="hydrogel"]:after{background:#e2edf5;clip-path:ellipse(100% 100% at 0 100%)}
-      .research-card-button[data-research-panel="membranes"]{inset:61.8% 0 0 76.4%!important;padding:58px 18px 20px 46px!important}
-      .research-card-button[data-research-panel="membranes"]:after{background:#edf3f8;clip-path:ellipse(100% 100% at 0 0)}
-      .research-card-button[data-research-panel="cellulose"]{inset:76.4% 23.6% 0 61.8%!important;padding:30px 10px 10px 28px!important}
-      .research-card-button[data-research-panel="cellulose"]:after{background:#f7f9fc;clip-path:ellipse(100% 100% at 100% 0)}
-      .research-card-button .research-card-main,.research-card-button[data-research-panel="biosensing"] .research-card-main{padding:0!important;margin:0!important;display:block!important}
-      .research-card-button h3,.research-card-button[data-research-panel="biosensing"] h3{font-size:clamp(18px,1.45vw,22px)!important;line-height:1.25!important}
-      .research-card-button p{margin-top:10px!important;font-size:14px!important;line-height:1.55!important}
-      .research-card-button .research-card-meta{position:static!important;display:grid!important;grid-template-columns:1fr!important;gap:12px!important;margin-top:18px!important;padding:0!important}
-      .research-card-button .research-card-meta small{font-size:10px!important;line-height:1.5!important;white-space:normal!important}
-      .research-card-button .research-card-action{justify-self:start!important;font-size:12px!important}
-      .research-card-button[data-research-panel="biosensing"] .research-card-main{max-width:470px}
-      .research-card-button[data-research-panel="biosensing"] .research-card-meta{max-width:470px}
-      .research-card-button[data-research-panel="hydrogel"] .research-card-main{max-width:360px}
-      .research-card-button[data-research-panel="membranes"] h3{font-size:15px!important}
-      .research-card-button[data-research-panel="membranes"] p,.research-card-button[data-research-panel="membranes"] .research-card-meta small{display:none!important}
-      .research-card-button[data-research-panel="membranes"] .research-card-meta{margin-top:12px!important;gap:8px!important}
-      .research-card-button[data-research-panel="cellulose"] h3{font-size:11px!important;line-height:1.2!important}
-      .research-card-button[data-research-panel="cellulose"] p{display:none!important}
-      .research-card-button[data-research-panel="cellulose"] .research-card-meta{margin-top:8px!important;gap:5px!important}
-      .research-card-button[data-research-panel="cellulose"] .research-card-meta small{display:none}
-      .research-card-button[data-research-panel="cellulose"] .research-card-action{font-size:10px!important}
-    }
-    .research-title-full { display: var(--research-title-full, inline); }
-    .research-title-compact { display: var(--research-title-compact, none); }
-    @media(min-width:901px){
-      .research {
-        height: 660px;
-        overflow: visible;
-        --research-title-full: none;
-        --research-title-compact: inline;
-      }
-      .research-spiral-bg{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
-      .research-spiral-dates {
-        position: absolute;
-        inset: 0;
-        z-index: 1;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-        pointer-events: none;
-        color: var(--navy2);
-        font-size: clamp(11px, .9vw, 13px);
-        font-weight: 600;
-        line-height: 1;
-        font-variant-numeric: tabular-nums;
-        white-space: nowrap;
-      }
-      .research-spiral-dates li {
-        position: absolute;
-        inline-size: 0;
-        block-size: 0;
-      }
-      .research-spiral-dates li::before {
-        position: absolute;
-        display: block;
-        width: 7px;
-        height: 7px;
-        border: 1px solid var(--white);
-        border-radius: 50%;
-        background: currentColor;
-        transform: translate(-50%, -50%);
-        content: "";
-      }
-      .research-spiral-date-label { position: absolute; }
-      .research-spiral-date--2024 { left: 76%; top: 61.29%; }
-      .research-spiral-date--2024 .research-spiral-date-label { right: 9px; top: 9px; }
-      .research-spiral-date--2025 { left: 76%; top: 100%; }
-      .research-spiral-date--2026 { left: 100%; top: 61.29%; }
-      .research-spiral-date--2026 .research-spiral-date-label { right: 9px; bottom: 9px; }
-      .research-spiral-date--2027 { left: 62%; top: 0; }
-      .research-spiral-date--2027 .research-spiral-date-label { left: 9px; top: 9px; }
-      .research-spiral-date--now { left: 0; top: 100%; }
-      .research-spiral-date--2025 .research-spiral-date-label,
-      .research-spiral-date--now .research-spiral-date-label {
-        top: 10px;
-        transform: translateX(-50%);
-      }
-      .research-spiral-bg .region{stroke:rgba(255,255,255,.68);stroke-width:1.5;transition:fill .2s ease,filter .2s ease}
-      .research-spiral-bg .region.spiral-inner{stroke:none}
-      .research-spiral-bg .biosensing{fill:#b8cbd9}.research-spiral-bg .hydrogel{fill:#d0dde6}.research-spiral-bg .spiral-outer{fill:#e3ebf0}.research-spiral-bg .spiral-inner{fill:#f4f7f9}
-      .research-spiral-bg .spiral-line{fill:none;stroke:#002050;stroke-width:1.5;vector-effect:non-scaling-stroke}
-      .research:has(.research-card-button[data-research-panel="biosensing"]:is(:hover,:focus-visible)) .research-spiral-bg .biosensing,
-      .research:has(.research-card-button[data-research-panel="hydrogel"]:is(:hover,:focus-visible)) .research-spiral-bg .hydrogel,
-      .research:has(.research-card-button[data-research-panel="membranes"]:is(:hover,:focus-visible)) .research-spiral-bg .membranes,
-      .research:has(.research-card-button[data-research-panel="cellulose"]:is(:hover,:focus-visible)) .research-spiral-bg .cellulose{filter:brightness(.95)}
-      .research-card-button,.research-card-button[data-research-panel]{inset:auto!important;width:auto!important;height:auto!important;min-height:0!important;padding:0!important;background:transparent!important;clip-path:none!important;filter:none!important;overflow:visible!important;z-index:2}
-      .research-card-button:after{content:none!important}
-      .research-card-button:hover,.research-card-button:focus-visible{background:rgba(255,255,255,.18)!important;box-shadow:none!important;filter:none!important}
-      .research-card-button .research-card-main,.research-card-button .research-card-meta{max-width:none!important}
-      .research-card-button[data-research-panel="biosensing"]{left:14%!important;top:42%!important;width:39%!important;height:45%!important}
-      .research-card-button[data-research-panel="hydrogel"]{left:64%!important;top:12%!important;width:30%!important;height:45%!important}
-      .research-card-button[data-research-panel="membranes"]{left:77%!important;top:63%!important;width:21%!important;height:33%!important}
-      .research-card-button[data-research-panel="cellulose"]{left:63%!important;top:64%!important;width:13%!important;height:34%!important}
-      .research-card-button h3,.research-card-button[data-research-panel="biosensing"] h3{font-size:20px!important;line-height:1.28!important;overflow-wrap:anywhere}
-      .research-card-button p{display:block!important;margin-top:12px!important;font-size:14px!important;line-height:1.55!important}
-      .research-card-button .research-card-meta{display:grid!important;grid-template-columns:1fr!important;gap:15px!important;margin-top:22px!important;padding:0!important}
-      .research-card-button .research-card-meta small{display:block!important;font-size:10px!important;line-height:1.55!important;white-space:normal!important}
-      .research-card-button .research-card-action{justify-self:start!important;font-size:12px!important}
-      .research-card-button[data-research-panel="membranes"] h3{font-size:17px!important}.research-card-button[data-research-panel="membranes"] p{font-size:11px!important;line-height:1.5!important}.research-card-button[data-research-panel="membranes"] .research-card-meta{gap:9px!important;margin-top:14px!important}.research-card-button[data-research-panel="membranes"] .research-card-meta small{font-size:8px!important}
-      .research-card-button[data-research-panel="cellulose"] h3{font-size:12px!important;line-height:1.28!important}.research-card-button[data-research-panel="cellulose"] p{display:-webkit-box!important;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;margin-top:8px!important;font-size:8px!important;line-height:1.4!important}.research-card-button[data-research-panel="cellulose"] .research-card-meta{gap:6px!important;margin-top:8px!important}.research-card-button[data-research-panel="cellulose"] .research-card-meta small{font-size:6px!important;line-height:1.4!important}.research-card-button[data-research-panel="cellulose"] .research-card-action{font-size:9px!important}
-    }
-    @media(max-width:900px){.research-spiral-bg,.research-spiral-dates{display:none}}
-    .research-card-action{display:none!important}
-    @media(min-width:901px){
-      .research-card-button,.research-card-button[data-research-panel]{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;cursor:pointer}
-      .research-card-button:hover,.research-card-button:focus-visible{background:transparent!important}
-      .research-card-button[data-research-panel="biosensing"]{left:0!important;top:0!important;width:62%!important;height:100%!important;padding:220px 50px 30px 245px!important;clip-path:none!important}
-      .research-card-button[data-research-panel="hydrogel"]{left:62%!important;top:0!important;width:38%!important;height:61.5%!important;padding:104px 70px 25px 35px!important;clip-path:none!important}
-      .research-card-button[data-research-panel="membranes"]{left:62%!important;top:61.5%!important;width:14%!important;height:38.5%!important;padding:66px 10px 10px clamp(24px,2vw,34px)!important;clip-path:none!important}
-      .research-card-button[data-research-panel="cellulose"]{left:76%!important;top:61.5%!important;width:24%!important;height:38.5%!important;padding:55px 18px 15px 28px!important;clip-path:none!important}
-      .research-card-button[data-research-panel="biosensing"] h3{font-size:23px!important}
-      .research-card-button[data-research-panel="hydrogel"] h3{font-size:21px!important}
-      .research-card-button[data-research-panel="membranes"] h3{font-size:clamp(14px,1.12vw,18px)!important;line-height:1.25!important}
-      .research-card-button[data-research-panel="cellulose"] h3{font-size:19px!important;line-height:1.28!important}
-      .research-card-button[data-research-panel="membranes"] p,.research-card-button[data-research-panel="membranes"] .research-card-meta,.research-card-button[data-research-panel="cellulose"] p,.research-card-button[data-research-panel="cellulose"] .research-card-meta{display:none!important}
-      .research-card-button[data-research-panel="biosensing"] .research-card-meta,.research-card-button[data-research-panel="hydrogel"] .research-card-meta{margin-top:20px!important}
-      .research-card-button[data-research-panel="hydrogel"] .research-card-main,.research-card-button[data-research-panel="hydrogel"] .research-card-meta{max-width:285px!important}
-    }
     /* Responsive fit for short laptops and intermediate-width screens. */
     @media(min-width:901px) and (max-height:850px){
       .hero{min-height:calc(100svh - 76px);padding-top:34px;padding-bottom:30px;grid-template-columns:minmax(0,1fr) 310px;gap:42px}
@@ -250,12 +117,6 @@
       .about-visual{padding-top:0!important}.about-portrait{inset:146px 0 0}
       .pub-section,.alternate-section{padding-top:48px;padding-bottom:48px}.pub-title{margin-bottom:24px}.pub{padding-top:20px;padding-bottom:20px}
       .photography-section{padding-top:44px;padding-bottom:44px}.photo-head{margin-bottom:26px}.photo-grid{height:clamp(380px,calc(100svh - 275px),470px)}
-      .research-section{padding-top:28px;padding-bottom:42px}.research-section .section-head{margin-bottom:8px}.research-section .section-head p{margin-top:8px}
-      .research{height:clamp(520px,calc(100svh - 205px),610px)}
-      .research-card-button[data-research-panel="biosensing"]{padding:clamp(165px,27vh,200px) 44px 24px clamp(190px,17vw,225px)!important}
-      .research-card-button[data-research-panel="hydrogel"]{padding:clamp(70px,12vh,92px) 54px 20px 30px!important}
-      .research-card-button[data-research-panel="membranes"]{padding:clamp(53px,7vh,60px) 10px 9px clamp(24px,2vw,32px)!important}
-      .research-card-button[data-research-panel="cellulose"]{padding:clamp(38px,7vh,48px) 16px 12px 24px!important}
     }
     @media(min-width:901px) and (max-width:1200px) and (max-height:850px){
       .section{grid-template-columns:minmax(0,1fr);gap:16px}
@@ -267,29 +128,6 @@
     @media(min-width:901px) and (orientation:landscape) and (hover:none) and (pointer:coarse){
       .section,#experience{grid-template-columns:minmax(0,1fr);gap:16px}
       .section>.label{margin-bottom:0;white-space:normal}
-    }
-    @media (min-width:901px) and (max-width:1200px), (min-width:901px) and (max-height:720px), (min-width:901px) and (orientation:landscape) and (hover:none) and (pointer:coarse),
-           (min-width:1201px) and (max-width:1366px) and (orientation:landscape) and (any-pointer:coarse){
-      .research-section{width:min(1040px,calc(100% - 40px));min-height:auto;padding-top:42px;padding-bottom:58px;grid-template-columns:minmax(90px,max-content) minmax(0,1fr);gap:32px}
-      .research-section .section-head{margin-bottom:22px}
-      .research{width:100%!important;height:auto!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:auto!important;gap:14px!important;overflow:visible!important}
-      .research-spiral-bg,.research-spiral-dates{display:none!important}
-      .research {
-        --research-title-full: inline;
-        --research-title-compact: none;
-      }
-      .research-card-button,.research-card-button[data-research-panel]{position:relative!important;inset:auto!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;min-height:220px!important;padding:24px!important;display:flex!important;overflow:hidden!important;border:1px solid var(--line)!important;border-top:3px solid var(--navy)!important;border-radius:4px!important;background:var(--white)!important;clip-path:none!important;filter:none!important;box-shadow:none!important}
-      .research-card-button:after{content:none!important}
-      .research-card-button:hover,.research-card-button:focus-visible{background:var(--research-card-hover,#f7fafc)!important;box-shadow:0 9px 22px rgba(16,42,76,.07)!important;transform:translateY(-2px)!important}
-      .research-card-button .research-card-main,.research-card-button .research-card-meta,.research-card-button[data-research-panel="hydrogel"] .research-card-main,.research-card-button[data-research-panel="hydrogel"] .research-card-meta{position:relative!important;display:block!important;max-width:none!important;margin:0!important;padding:0!important}
-      .research-card-button h3,.research-card-button[data-research-panel="biosensing"] h3,.research-card-button[data-research-panel="hydrogel"] h3,.research-card-button[data-research-panel="membranes"] h3,.research-card-button[data-research-panel="cellulose"] h3{font-size:21px!important;line-height:1.3!important}
-      .research-card-button p,.research-card-button[data-research-panel="membranes"] p,.research-card-button[data-research-panel="cellulose"] p{display:block!important;margin-top:10px!important;font-size:15px!important;line-height:1.6!important;-webkit-line-clamp:unset!important;overflow:visible!important}
-      .research-card-button .research-card-meta,.research-card-button[data-research-panel="biosensing"] .research-card-meta,.research-card-button[data-research-panel="hydrogel"] .research-card-meta,.research-card-button[data-research-panel="membranes"] .research-card-meta,.research-card-button[data-research-panel="cellulose"] .research-card-meta{position:relative!important;right:auto!important;bottom:auto!important;left:auto!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;margin-top:auto!important;padding-top:18px!important;gap:8px!important}
-      .research-card-button .research-card-meta small,.research-card-button[data-research-panel="membranes"] .research-card-meta small,.research-card-button[data-research-panel="cellulose"] .research-card-meta small{display:block!important;font-size:10px!important;line-height:1.5!important;white-space:normal!important}
-    }
-    @media(min-width:901px) and (max-width:1200px), (min-width:901px) and (orientation:landscape) and (hover:none) and (pointer:coarse){
-      .research-section{grid-template-columns:minmax(0,1fr);gap:16px}
-      .research-section>.label{margin-bottom:0;white-space:normal}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.research-card-button:hover,.research-card-button:focus-visible,.pub:hover .go,.pub:focus-visible .go,.photo:hover img{transform:none}}
   </style>
@@ -310,28 +148,6 @@
     }
     @media(min-width:901px) and (max-height:850px){
       #photography .photo-grid{height:calc(100svh - 305px)}
-    }
-    @media(min-width:1201px) and (max-height:850px){
-      #research .research{height:calc(100svh - 255px)}
-    }
-    @media(min-width:1201px) and (min-height:851px) and (max-height:900px){
-      #research .research{height:calc(100svh - 276px)}
-    }
-    @media(min-width:901px) and (max-height:720px){
-      #research .section-head{margin-bottom:10px}
-      #research .research{
-        height:465px!important;
-        grid-template-rows:repeat(2,minmax(0,1fr))!important;
-        grid-auto-rows:unset!important
-      }
-      #research .research-card-button,#research .research-card-button[data-research-panel]{min-height:0!important;padding:14px!important}
-      #research .research-card-button[data-research-panel]{
-        grid-row:auto!important;
-        grid-column:auto!important;
-        height:auto!important
-      }
-      #research .research-card-button p{line-height:1.45!important}
-      #research .research-card-button .research-card-meta{padding-top:8px!important}
     }
 
     html[lang="zh-CN"] .about-grid h2 {
@@ -484,15 +300,6 @@
       }
     }
 
-    @media (max-width: 1200px), (max-height: 720px), (max-width: 1366px) and (orientation: landscape) and (any-pointer: coarse) {
-      #research .research-card-button h3 {
-        padding-inline-end: 1.15em;
-      }
-      #research .research-card-button h3::after {
-        inset-inline-end: .2em;
-        opacity: 1;
-      }
-    }
 
     @media (max-width: 660px) {
       #top {
@@ -585,52 +392,12 @@
         transform: none;
       }
 
-      #research,
       #publications {
         min-height: 0;
         grid-template-columns: minmax(0, 1fr);
         gap: 14px;
         padding-block: 42px;
       }
-      #research {
-        width: min(1040px, calc(100% - 48px));
-      }
-      #research .section-head {
-        margin-bottom: 22px;
-      }
-      #research .research {
-        display: grid !important;
-        width: 100% !important;
-        height: auto !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        grid-template-rows: none !important;
-        grid-auto-rows: auto !important;
-        gap: 14px !important;
-      }
-      #research :is(.research-spiral-bg, .research-spiral-dates) {
-        display: none !important;
-      }
-      #research .research {
-        --research-title-full: inline;
-        --research-title-compact: none;
-      }
-      #research .research-card-button[data-research-panel] {
-        grid-area: auto !important;
-        min-height: 0 !important;
-        padding: clamp(16px, 2.2vw, 24px) !important;
-      }
-      #research .research-card-button[data-research-panel] h3 {
-        font-size: clamp(18px, 2.2vw, 21px) !important;
-        line-height: 1.3 !important;
-      }
-      #research .research-card-button[data-research-panel] .research-card-meta {
-        margin-top: auto !important;
-        padding-top: 14px !important;
-      }
-      #research .research-card-button[data-research-panel] .research-card-meta small {
-        font-size: 11px !important;
-      }
-
       #publications .pub-title {
         flex-wrap: wrap;
         gap: 12px 20px;
@@ -639,6 +406,234 @@
       #publications .pub {
         margin-inline: 0;
         padding: 12px 0;
+      }
+    }
+    /* Keep cards as the default, including for tablets in landscape. */
+    .research-spiral-bg, .research-spiral-dates, .research-title-compact,
+    .research-card-action { display: none; }
+    #research .research-card-button h3 { padding-inline-end: 1.15em; }
+    #research .research-card-button h3::after { inset-inline-end: .2em; opacity: 1; }
+    @media (min-width: 661px) {
+      #research {
+        width: min(1040px, calc(100% - 48px));
+        min-height: 0;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        padding-block: 42px;
+      }
+      #research .section-head { margin-bottom: 22px; }
+      #research .research {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: auto;
+        gap: 14px;
+      }
+      #research .research-card-button {
+        min-height: 0;
+        padding: clamp(16px, 2.2vw, 24px);
+      }
+      #research .research-card-button h3 {
+        font-size: clamp(18px, 2.2vw, 21px);
+        line-height: 1.3;
+      }
+      #research .research-card-meta {
+        margin-top: auto;
+        padding-top: 14px;
+        grid-template-columns: minmax(0, 1fr);
+      }
+      #research .research-card-meta small { font-size: 11px; }
+    }
+    @media (min-width: 901px) {
+      #research .research-card-button { border-top: 3px solid var(--navy); }
+      #research .research-card-button:is(:hover, :focus-visible) {
+        background: var(--research-card-hover, #f7fafc);
+        box-shadow: 0 9px 22px rgba(16,42,76,.07);
+      }
+      #research .research-card-button p { font-size: 15px; line-height: 1.6; margin-top: 10px; }
+    }
+
+    /* The shell and its labels use the same 1000 × 620 coordinate space. */
+    @media (min-width: 1400px) and (min-height: 721px) and (hover: hover) and (pointer: fine) {
+      #research {
+        width: min(var(--content-max), calc(100% - 48px));
+        grid-template-columns: 110px minmax(0, 1fr);
+        gap: 48px;
+        padding-block: 30px 48px;
+      }
+      #research .section-head { margin-bottom: 38px; }
+      #research .research {
+        --shell-ink: #102b4e;
+        --shell-caption: #2a4b69;
+        --shell-surface: #fff;
+        --shell-line: #214b74;
+        --shell-thread: #fff;
+        --shell-bio-start: #93b5ce;
+        --shell-bio-mid: #c2d6e5;
+        --shell-bio-end: #dce9f2;
+        --shell-gel-start: #c8dbe6;
+        --shell-gel-end: #edf4f8;
+        --shell-foam-start: #d9e6ee;
+        --shell-foam-end: #f0f6fa;
+        --shell-mem-start: #e7eff5;
+        --shell-mem-end: #f8fbfd;
+        --shell-hover: brightness(.95) saturate(1.14);
+        position: relative;
+        isolation: isolate;
+        display: block;
+        container-type: inline-size;
+        width: calc(100% - 56px);
+        aspect-ratio: 1000 / 514;
+        max-height: max(430px, calc(100svh - 304px));
+      }
+      @media (max-height: 820px) {
+        #research { padding-top: 20px; }
+        #research .section-head p { margin-top: 8px; }
+      }
+      html[data-theme="dark"] #research .research {
+        --shell-ink: #e5f1ff;
+        --shell-caption: #c6dfee;
+        --shell-surface: var(--dark-canvas);
+        --shell-line: #9dc7ea;
+        --shell-thread: #c2e2ff;
+        --shell-bio-start: #314c68;
+        --shell-bio-mid: #233f59;
+        --shell-bio-end: #284961;
+        --shell-gel-start: #20394f;
+        --shell-gel-end: #15293b;
+        --shell-foam-start: #172d41;
+        --shell-foam-end: #15283a;
+        --shell-mem-start: #132639;
+        --shell-mem-end: #192b3e;
+        --shell-hover: brightness(1.25);
+      }
+      .research-spiral-bg, .research-spiral-dates {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        pointer-events: none;
+      }
+      .research-spiral-bg .region {
+        pointer-events: visiblePainted;
+        cursor: pointer;
+        transition: filter .2s ease;
+      }
+      .research-spiral-bg .spiral-line, .research-spiral-bg .shell-divider {
+        fill: none;
+        stroke-width: 1.25;
+        vector-effect: non-scaling-stroke;
+        stroke-linecap: round;
+      }
+      .research-spiral-bg .spiral-line { stroke: var(--shell-line); opacity: .77; }
+      .research-spiral-bg .shell-divider { stroke: var(--shell-surface); }
+      .research-spiral-bg .region:hover,
+      .research:has([data-research-panel="biosensing"]:is(:hover,:focus-visible)) .biosensing,
+      .research:has([data-research-panel="hydrogel"]:is(:hover,:focus-visible)) .hydrogel,
+      .research:has([data-research-panel="membranes"]:is(:hover,:focus-visible)) .membranes,
+      .research:has([data-research-panel="cellulose"]:is(:hover,:focus-visible)) .cellulose {
+        filter: var(--shell-hover);
+      }
+      .research-spiral-dates {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        color: var(--shell-ink);
+        font-size: clamp(13px, 1.22cqw, 15px);
+        font-weight: 600;
+        line-height: 1.1;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .research-spiral-dates li { position: absolute; width: 0; height: 0; }
+      .research-spiral-dates li::before {
+        content: "";
+        position: absolute;
+        box-sizing: border-box;
+        width: 9px;
+        height: 9px;
+        border: 2px solid var(--shell-line);
+        background: var(--shell-surface);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+      }
+      .research-spiral-dates .research-spiral-date--now::before {
+        width: 15px;
+        height: 15px;
+        border-color: var(--shell-surface);
+        background: #d4992a;
+        box-shadow: 0 0 0 4px rgba(212,153,42,.18);
+      }
+      .research-spiral-date--2024 { left: 76%; top: 61.29032%; }
+      .research-spiral-date--2025 { left: 76%; top: 100%; }
+      .research-spiral-date--2026 { left: 100%; top: 61.29032%; }
+      .research-spiral-date--2027 { left: 62%; top: 0; }
+      .research-spiral-date--now { left: 0; top: 100%; }
+      .research-spiral-date-label { position: absolute; bottom: 12px; transform: translateX(-50%); }
+      .research-spiral-date--2026 .research-spiral-date-label { bottom: auto; left: 12px; transform: translateY(-50%); }
+      .research-spiral-date--2025 .research-spiral-date-label,
+      .research-spiral-date--now .research-spiral-date-label { bottom: auto; top: 14px; }
+
+      /* Text buttons remain keyboard targets. The painted paths cover the rest of each sector. */
+      #research .research .research-card-button {
+        position: absolute;
+        width: max-content;
+        min-height: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+        transform: none;
+      }
+      #research .research-card-button h3 {
+        padding: 0;
+        color: var(--shell-ink);
+        font-size: var(--sector-font);
+        line-height: 1.2;
+        letter-spacing: -.025em;
+        white-space: pre-line;
+      }
+      #research .research-card-button h3::after { opacity: 0; inset-inline-end: calc(100% + .32em); }
+      #research .research-card-button:is(:hover,:focus-visible) h3::after { opacity: 1; }
+      #research .research-card-button:focus-visible h3 { text-decoration: underline; text-underline-offset: .15em; }
+      .research-title-full, #research .research-card-button p { display: none; }
+      .research-title-compact { display: inline; }
+      #research .research-card-meta { display: block; margin-top: 1.6cqw; padding: 0; line-height: 1; }
+      #research .research .research-card-meta small {
+        color: var(--shell-caption);
+        font-size: clamp(11px, 1.08cqw, 13px);
+        font-weight: 600;
+        letter-spacing: .07em;
+        line-height: 1.35;
+      }
+      #research [data-research-panel="biosensing"] {
+        --sector-font: 2.63cqw;
+        left: 18.2%;
+        top: 35.4%;
+        max-width: 37%;
+      }
+      #research [data-research-panel="hydrogel"] {
+        --sector-font: 2.12cqw;
+        left: 63.8%;
+        top: 24%;
+        max-width: 25%;
+      }
+      #research .research :is([data-research-panel="membranes"], [data-research-panel="cellulose"]) {
+        transform: translate(-50%, -50%);
+        text-align: center;
+      }
+      #research :is([data-research-panel="membranes"], [data-research-panel="cellulose"]) .research-card-meta { display: none; }
+      #research [data-research-panel="membranes"] {
+        --sector-font: 1.62cqw;
+        left: 70.85%;
+        top: 79%;
+        max-width: 14%;
+      }
+      #research [data-research-panel="cellulose"] {
+        --sector-font: 1.76cqw;
+        left: 88.1%;
+        top: 74.5%;
+        max-width: 16%;
       }
     }
   </style>
@@ -905,12 +900,6 @@
     html[data-theme="dark"] .project-figure img { background: #fff; }
 
     html[data-theme="dark"] #research .research-card-meta small { color: #c1d4e9; }
-    html[data-theme="dark"] .research-spiral-bg .region:not(.spiral-inner) { stroke: #39576f; }
-    html[data-theme="dark"] .research-spiral-bg .biosensing { fill: #253e55; }
-    html[data-theme="dark"] .research-spiral-bg .hydrogel { fill: #1d3246; }
-    html[data-theme="dark"] .research-spiral-bg .spiral-outer { fill: #192c3e; }
-    html[data-theme="dark"] .research-spiral-bg .spiral-inner { fill: #142536; }
-    html[data-theme="dark"] .research-spiral-bg .spiral-line { stroke: #98b6d4; }
 
     html[data-theme="dark"] .photo figcaption { background: rgba(11, 21, 32, .92); }
     html[data-theme="dark"] .photo:hover figcaption { background: rgba(20, 36, 53, .96); }
@@ -1019,11 +1008,39 @@
         </div>
         <div class="research">
           <svg class="research-spiral-bg" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <path class="region biosensing" d="M0 620 A620 620 0 0 1 620 0 L620 620 Z"/>
-            <path class="region hydrogel" d="M620 0 A380 380 0 0 1 1000 380 L620 380 Z"/>
-            <path class="region cellulose spiral-outer" d="M1000 380 A240 240 0 0 1 760 620 L760 380 Z"/>
-            <path class="region membranes spiral-inner" d="M760 380 V620 A140 140 0 0 1 620 480 A86 86 0 0 1 669.65 402.06 C688 393.50 734 380 760 380 Z"/>
-            <path class="spiral-line" d="M0 620 A620 620 0 0 1 620 0 A380 380 0 0 1 1000 380 A240 240 0 0 1 760 620 A140 140 0 0 1 620 480 A86 86 0 0 1 669.65 402.06 C688 393.50 734 380 760 380"/>
+            <defs>
+              <linearGradient id="shell-bio" x1="0" y1=".8" x2=".99" y2=".07">
+                <stop stop-color="var(--shell-bio-start)"/><stop offset=".63" stop-color="var(--shell-bio-mid)"/><stop offset="1" stop-color="var(--shell-bio-end)"/>
+              </linearGradient>
+              <linearGradient id="shell-gel" x1="0" y1=".6" x2=".95" y2=".08">
+                <stop stop-color="var(--shell-gel-start)"/><stop offset="1" stop-color="var(--shell-gel-end)"/>
+              </linearGradient>
+              <linearGradient id="shell-foam" x1="0" y1="1" x2=".96" y2=".1">
+                <stop stop-color="var(--shell-foam-start)"/><stop offset="1" stop-color="var(--shell-foam-end)"/>
+              </linearGradient>
+              <linearGradient id="shell-mem" x1="0" y1="0" x2=".85" y2=".86">
+                <stop stop-color="var(--shell-mem-start)"/><stop offset="1" stop-color="var(--shell-mem-end)"/>
+              </linearGradient>
+              <path id="shell-wing" d="M0 620 A620 620 0 0 1 620 0 C504 175 578 339 760 380 C462 329 315 620 0 620Z"/>
+              <clipPath id="shell-clip"><use href="#shell-wing"/></clipPath>
+            </defs>
+            <use class="region biosensing" data-sector="biosensing" href="#shell-wing" fill="url(#shell-bio)"/>
+            <path class="region hydrogel" data-sector="hydrogel" d="M620 0 A380 380 0 0 1 1000 380 C931 333 839 337 760 380 C578 339 504 175 620 0Z" fill="url(#shell-gel)"/>
+            <path class="region cellulose" data-sector="cellulose" d="M1000 380 A240 240 0 0 1 760 620 C813 540 808 454 760 380 C839 337 931 333 1000 380Z" fill="url(#shell-foam)"/>
+            <path class="region membranes" data-sector="membranes" d="M760 620 A140 140 0 0 1 620 480 A86 86 0 0 1 669.65 402.06 C688 393.5 734 380 760 380 C808 454 813 540 760 620Z" fill="url(#shell-mem)"/>
+            <g clip-path="url(#shell-clip)" fill="none" stroke="var(--shell-thread)" pointer-events="none" opacity=".75">
+              <path d="M0 620 C271 613 470 307 760 380" opacity=".64"/>
+              <path d="M0 620 C239 601 465 285 760 380" opacity=".5"/>
+              <path d="M0 620 C206 583 454 267 760 380" opacity=".36"/>
+              <path d="M0 620 C184 569 454 250 760 380" opacity=".22"/>
+              <path d="M0 620 C173 555 454 238 760 380" opacity=".09"/>
+              <path d="M0 620 C29 269 291 23 620 0" opacity=".34"/>
+              <path d="M0 620 C54 257 321 38 620 0" opacity=".26"/>
+              <path d="M0 620 C80 247 343 53 620 0" opacity=".17"/>
+              <path d="M0 620 C95 238 355 62 620 0" opacity=".08"/>
+            </g>
+            <path class="shell-divider" d="M620 0 C504 175 578 339 760 380 C839 337 931 333 1000 380 M760 380 C808 454 813 540 760 620"/>
+            <path class="spiral-line" d="M0 620 A620 620 0 0 1 620 0 A380 380 0 0 1 1000 380 A240 240 0 0 1 760 620 A140 140 0 0 1 620 480 A86 86 0 0 1 669.65 402.06 C688 393.5 734 380 760 380"/>
           </svg>
           <ol class="research-spiral-dates" role="list">
             <li class="research-spiral-date--2024"><time class="research-spiral-date-label" datetime="2024">2024</time></li>
@@ -1032,10 +1049,10 @@
             <li class="research-spiral-date--2027"><time class="research-spiral-date-label" datetime="2027">2027</time></li>
             <li class="research-spiral-date--now"><span class="research-spiral-date-label" data-zh="现在" data-en="Now">现在</span></li>
           </ol>
-          <button class="card research-card-button" type="button" data-research-panel="biosensing" aria-expanded="false" aria-controls="researchDetail"><div class="research-card-main"><h3 data-zh="植入式电化学生物传感" data-en="Implantable Electrochemical Biosensing">植入式电化学生物传感</h3><p data-zh="研究植入式金电极的传感响应与长期稳定性，面向生理环境中的连续生物标志物监测。" data-en="Studying sensing responses and long-term stability of implantable gold electrodes for continuous biomarker monitoring in physiological environments.">研究植入式金电极的传感响应与长期稳定性，面向生理环境中的连续生物标志物监测。</p></div><div class="research-card-meta"><small>Gold electrodes · CV · EIS · Aptamers</small><span class="research-card-action"><span data-zh="查看项目" data-en="View projects">查看项目</span><span class="research-card-arrow" aria-hidden="true">→</span></span></div></button>
-          <button class="card research-card-button" type="button" data-research-panel="hydrogel" aria-expanded="false" aria-controls="researchDetail"><div class="research-card-main"><h3 data-zh="功能水凝胶与生物界面" data-en="Functional Hydrogels &amp; Biointerfaces">功能水凝胶与生物界面</h3><p data-zh="调控保护涂层的组成、厚度与界面黏附，平衡分子扩散、抗污染能力和传感响应。" data-en="Tuning protective-coating composition, thickness, and adhesion to balance molecular diffusion, biofouling resistance, and sensing response.">调控保护涂层的组成、厚度与界面黏附，平衡分子扩散、抗污染能力和传感响应。</p></div><div class="research-card-meta"><small>Hydrogels · Diffusion · Biofouling</small><span class="research-card-action"><span data-zh="查看项目" data-en="View projects">查看项目</span><span class="research-card-arrow" aria-hidden="true">→</span></span></div></button>
-          <button class="card research-card-button" type="button" data-research-panel="membranes" aria-expanded="false" aria-controls="researchDetail"><div class="research-card-main"><h3><span class="research-title-full" data-zh="纳米材料调控的聚酰胺纳滤膜" data-en="Nanomaterial-Regulated Polyamide Nanofiltration Membranes">纳米材料调控的聚酰胺纳滤膜</span><span class="research-title-compact" data-zh="聚酰胺纳滤膜" data-en="Nanofiltration Membranes">聚酰胺纳滤膜</span></h3><p data-zh="通过 g-C₃N₄ 与功能化 MoS₂ 调控界面聚合、膜层结构及水和离子传输。" data-en="Using g-C₃N₄ and functionalized MoS₂ to regulate interfacial polymerization, membrane structure, and water-ion transport.">通过 g-C₃N₄ 与功能化 MoS₂ 调控界面聚合、膜层结构及水和离子传输。</p></div><div class="research-card-meta"><small>g-C₃N₄ · MoS₂ · Interfacial polymerization</small><span class="research-card-action"><span data-zh="查看项目" data-en="View projects">查看项目</span><span class="research-card-arrow" aria-hidden="true">→</span></span></div></button>
-          <button class="card research-card-button" type="button" data-research-panel="cellulose" aria-expanded="false" aria-controls="researchDetail"><div class="research-card-main"><h3 data-zh="多孔纤维素泡沫" data-en="Porous Cellulose Foams">多孔纤维素泡沫</h3><p data-zh="通过调控配方、凝胶化与干燥过程开发轻质纤维素多孔材料，以调节孔结构、尺寸稳定性和功能性能。" data-en="Developing lightweight cellulose porous materials by controlling formulation, gelation, and drying processes to tune pore structure, dimensional stability, and functional performance.">通过调控配方、凝胶化与干燥过程开发轻质纤维素多孔材料，以调节孔结构、尺寸稳定性和功能性能。</p></div><div class="research-card-meta"><small>Cellulose · Internal gelation · Porous materials</small><span class="research-card-action"><span data-zh="查看项目" data-en="View projects">查看项目</span><span class="research-card-arrow" aria-hidden="true">→</span></span></div></button>
+          <button class="card research-card-button" type="button" data-research-panel="biosensing" aria-expanded="false" aria-controls="researchDetail"><div class="research-card-main"><h3 data-zh="植入式电化学生物传感" data-en="Implantable Electrochemical&#10;Biosensing">植入式电化学生物传感</h3><p data-zh="研究植入式金电极的传感响应与长期稳定性，面向生理环境中的连续生物标志物监测。" data-en="Studying sensing responses and long-term stability of implantable gold electrodes for continuous biomarker monitoring in physiological environments.">研究植入式金电极的传感响应与长期稳定性，面向生理环境中的连续生物标志物监测。</p></div><div class="research-card-meta"><small>Gold electrodes · CV · EIS · Aptamers</small><span class="research-card-action"><span data-zh="查看项目" data-en="View projects">查看项目</span><span class="research-card-arrow" aria-hidden="true">→</span></span></div></button>
+          <button class="card research-card-button" type="button" data-research-panel="hydrogel" aria-expanded="false" aria-controls="researchDetail"><div class="research-card-main"><h3 data-zh="功能水凝胶与生物界面" data-en="Functional Hydrogels&#10;&amp; Biointerfaces">功能水凝胶与生物界面</h3><p data-zh="调控保护涂层的组成、厚度与界面黏附，平衡分子扩散、抗污染能力和传感响应。" data-en="Tuning protective-coating composition, thickness, and adhesion to balance molecular diffusion, biofouling resistance, and sensing response.">调控保护涂层的组成、厚度与界面黏附，平衡分子扩散、抗污染能力和传感响应。</p></div><div class="research-card-meta"><small class="research-title-full">Hydrogels · Diffusion · Biofouling</small><small class="research-title-compact" data-zh="水凝胶 · 扩散" data-en="Hydrogels · Diffusion">水凝胶 · 扩散</small><span class="research-card-action"><span data-zh="查看项目" data-en="View projects">查看项目</span><span class="research-card-arrow" aria-hidden="true">→</span></span></div></button>
+          <button class="card research-card-button" type="button" data-research-panel="membranes" aria-expanded="false" aria-controls="researchDetail"><div class="research-card-main"><h3><span class="research-title-full" data-zh="纳米材料调控的聚酰胺纳滤膜" data-en="Nanomaterial-Regulated Polyamide Nanofiltration Membranes">纳米材料调控的聚酰胺纳滤膜</span><span class="research-title-compact" data-zh="聚酰胺纳滤膜" data-en="Nanofiltration&#10;Membranes">聚酰胺纳滤膜</span></h3><p data-zh="通过 g-C₃N₄ 与功能化 MoS₂ 调控界面聚合、膜层结构及水和离子传输。" data-en="Using g-C₃N₄ and functionalized MoS₂ to regulate interfacial polymerization, membrane structure, and water-ion transport.">通过 g-C₃N₄ 与功能化 MoS₂ 调控界面聚合、膜层结构及水和离子传输。</p></div><div class="research-card-meta"><small>g-C₃N₄ · MoS₂ · Interfacial polymerization</small><span class="research-card-action"><span data-zh="查看项目" data-en="View projects">查看项目</span><span class="research-card-arrow" aria-hidden="true">→</span></span></div></button>
+          <button class="card research-card-button" type="button" data-research-panel="cellulose" aria-expanded="false" aria-controls="researchDetail"><div class="research-card-main"><h3 data-zh="多孔纤维素泡沫" data-en="Porous Cellulose&#10;Foams">多孔纤维素泡沫</h3><p data-zh="通过调控配方、凝胶化与干燥过程开发轻质纤维素多孔材料，以调节孔结构、尺寸稳定性和功能性能。" data-en="Developing lightweight cellulose porous materials by controlling formulation, gelation, and drying processes to tune pore structure, dimensional stability, and functional performance.">通过调控配方、凝胶化与干燥过程开发轻质纤维素多孔材料，以调节孔结构、尺寸稳定性和功能性能。</p></div><div class="research-card-meta"><small>Cellulose · Internal gelation · Porous materials</small><span class="research-card-action"><span data-zh="查看项目" data-en="View projects">查看项目</span><span class="research-card-arrow" aria-hidden="true">→</span></span></div></button>
         </div>
         <div class="research-detail" id="researchDetail" hidden>
           <div class="research-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="researchDetailTitle" aria-live="polite">
@@ -1397,6 +1414,11 @@
       history.pushState({ ...history.state, researchPanelHash: hash }, "", hash);
       setResearchPanel(card);
     }));
+    // Each painted sector activates the same bilingual button as its label.
+    researchSection.querySelectorAll(".research-spiral-bg [data-sector]").forEach(sector => {
+      const card = researchCards.find(item => item.dataset.researchPanel === sector.dataset.sector);
+      if (card) sector.addEventListener("click", () => card.click());
+    });
     researchClose.addEventListener("click", closeResearchPanel);
     researchDetail.addEventListener("click", event => {
       if (event.target === researchDetail) closeResearchPanel();
